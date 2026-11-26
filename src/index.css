@@ -1,0 +1,306 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dex-workspace-edge: #f6f9ff;
+  --dex-desktop-header-height: 72px;
+  --dex-brand-blue: #2f65fd;
+  --dex-brand-indigo: #534cd9;
+}
+
+.dex-workspace {
+  --dex-sidebar-width: 0px;
+  background-color: var(--dex-workspace-edge);
+}
+
+@screen md {
+  .dex-workspace {
+    --dex-sidebar-width: 260px;
+  }
+}
+
+.aurora-background {
+  background-color: #f5f8ff;
+  background-image:
+    radial-gradient(circle at 86% 14%, rgb(199 210 254 / 72%), transparent 52%),
+    radial-gradient(circle at 14% 22%, rgb(219 234 254 / 88%), transparent 56%),
+    linear-gradient(155deg, #f6f9ff, rgb(232 238 255 / 55%) 50%, #f4f7ff);
+}
+
+.dex-workspace > .aurora-background {
+  mask-image: linear-gradient(
+    to right,
+    transparent max(25%, calc(var(--dex-sidebar-width) + 32px)),
+    #000 max(46%, calc(var(--dex-sidebar-width) + 120px))
+  );
+}
+
+.dex-workspace-header {
+  background-image: linear-gradient(to right, var(--dex-workspace-edge) 32px, rgb(255 255 255 / 60%) 140px);
+  border-image: linear-gradient(to right, var(--dex-workspace-edge) 32px, rgb(255 255 255 / 80%) 140px) 1;
+}
+
+@layer base {
+  body {
+    background-color: #F3F7FF;
+    color: #0F172A;
+    font-family: 'Roboto', 'Manrope', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom scrollbar mỏng 6px (w-1.5), bo tròn, màu xám nhạt bg-slate-200 hover:bg-slate-300 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #E2E8F0 transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+
+/* Tiện ích ẩn hoàn toàn thanh cuộn (No Scrollbar) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ===== High-Craft UI utilities ===== */
+@layer components {
+  .dex-aurora-bg {
+    background: transparent;
+  }
+
+  .dex-stripes {
+    background-image: repeating-linear-gradient(-45deg, rgba(148,163,184,0.08) 0, rgba(148,163,184,0.08) 1px, transparent 1px, transparent 7px);
+  }
+
+  .dex-empty {
+    background-color: rgba(248, 250, 252, 0.7);
+    background-image: repeating-linear-gradient(-45deg, rgba(248, 250, 252, 0.7), rgba(248, 250, 252, 0.7) 6px, rgba(241, 245, 249, 0.7) 6px, rgba(241, 245, 249, 0.7) 12px);
+  }
+
+  .dex-card {
+    background-color: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 22px;
+    box-shadow: 0 8px 32px rgba(37, 99, 235, 0.08);
+  }
+
+  .dex-glass-card {
+    @apply border border-white/90 bg-white/[0.85] backdrop-blur-xl;
+  }
+
+  .dex-dashboard-glass {
+    @apply rounded-[28px] border border-white bg-white/80 shadow-sm backdrop-blur-xl;
+  }
+
+  .dex-progress {
+    background-color: #0284C7;
+    background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.25) 0, rgba(255,255,255,0.25) 2px, transparent 2px, transparent 6px);
+  }
+
+  .dex-cta {
+    background: linear-gradient(to right, var(--dex-brand-blue), var(--dex-brand-indigo));
+    color: white;
+    box-shadow: 0 6px 18px rgb(83 76 217 / 25%);
+    transition: box-shadow 150ms ease, filter 150ms ease;
+  }
+
+  .dex-cta:hover:not(:disabled) {
+    box-shadow: 0 8px 24px rgb(83 76 217 / 32%);
+    filter: brightness(0.95);
+  }
+
+  .dex-cta:active:not(:disabled) {
+    filter: brightness(0.9);
+  }
+
+  .dex-cta:focus-visible,
+  .dex-button-selected:focus-visible {
+    outline: 2px solid var(--dex-brand-indigo);
+    outline-offset: 2px;
+  }
+
+  .dex-cta:disabled {
+    opacity: 0.5;
+    box-shadow: none;
+  }
+
+  .dex-button-selected {
+    background-color: #eef2ff;
+    color: #3730a3;
+  }
+
+
+  /* Tab khoét cong nối liền với mép nền của vùng nội dung. */
+  .dex-sliding-cutout {
+    --dex-cutout-curve: 14px;
+    position: absolute;
+    top: 0;
+    left: 12px;
+    right: 0;
+    background-color: var(--dex-workspace-edge);
+    border-radius: 16px 0 0 16px;
+    z-index: 10;
+    pointer-events: none;
+    will-change: transform, height;
+  }
+
+  .dex-sliding-cutout::before,
+  .dex-sliding-cutout::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    width: var(--dex-cutout-curve);
+    height: var(--dex-cutout-curve);
+    background: radial-gradient(
+      circle at var(--dex-cutout-corner),
+      transparent calc(var(--dex-cutout-curve) - 1px),
+      var(--dex-workspace-edge) var(--dex-cutout-curve)
+    );
+  }
+
+  .dex-sliding-cutout::before {
+    --dex-cutout-corner: top left;
+    bottom: calc(100% - 1px);
+  }
+
+  .dex-sliding-cutout::after {
+    --dex-cutout-corner: bottom left;
+    top: calc(100% - 1px);
+  }
+
+  /* Legacy fallback */
+  .dex-tab-active {
+    position: relative !important;
+    background-color: var(--dex-workspace-edge) !important;
+    color: #1D4ED8 !important;
+    font-weight: 600 !important;
+    border-radius: 16px 0 0 16px !important;
+    margin-right: 0 !important;
+    z-index: 20 !important;
+  }
+}
+
+/* ==================================================================== */
+/* 1. HIỆU ỨNG CHUYỂN TRANG MƯỢT (AURORA PAGE TRANSITION & WATERFALL)     */
+/* ==================================================================== */
+@keyframes auroraPageIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.aurora-page-transition {
+  animation: auroraPageIn 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform, filter;
+}
+
+@keyframes auroraItemIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-item-1 {
+  animation: auroraItemIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0ms;
+}
+
+.stagger-item-2 {
+  animation: auroraItemIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 50ms;
+}
+
+.stagger-item-3 {
+  animation: auroraItemIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 100ms;
+}
+
+.stagger-item-4 {
+  animation: auroraItemIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 150ms;
+}
+
+/* ==================================================================== */
+/* 2. HIỆU ỨNG BUNG NHẸ MODAL TỪ TÂM (MODAL BLOOM 250MS)                 */
+/* ==================================================================== */
+@keyframes modalBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-bloom {
+  animation: modalBloom 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+
