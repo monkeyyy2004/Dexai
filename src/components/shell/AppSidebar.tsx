@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect, useCallback, useId } from 'react';
 import {
   ArrowUpRight,
   LayoutDashboard,
@@ -83,6 +83,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   setActiveNav,
 }) => {
   const [open, setOpen] = useState(false);
+  const vitechId = useId();
   const navRef = useRef<HTMLElement | null>(null);
   const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const [indicatorStyle, setIndicatorStyle] = useState<{ top: number; height: number; opacity: number }>({
@@ -185,7 +186,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
 
   return (
     <aside
-      className="w-[260px] shrink-0 h-screen sticky top-0 bg-gradient-to-b from-[#0F172A] via-[#1E3A8A] to-[#312E81] text-white flex flex-col select-none z-30 shadow-2xl relative overflow-hidden"
+      className="relative z-30 flex h-dvh w-full shrink-0 select-none flex-col overflow-hidden bg-gradient-to-b from-[#0F172A] via-[#1E3A8A] to-[#312E81] text-white shadow-2xl"
       aria-label="Điều hướng chính"
     >
       {/* 1. Header Logo */}
@@ -311,7 +312,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
           href="https://vitechdigital.vn/"
           target="_blank"
           rel="noopener noreferrer"
-          aria-labelledby="vitech-cta vitech-name"
+          aria-labelledby={`${vitechId}-cta ${vitechId}-name`}
           className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 rounded-xl border border-white/[0.12] bg-white/[0.07] px-2.5 py-2 transition-colors hover:border-orange-200/35 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-200"
         >
           <div className="flex min-w-0 items-center gap-2">
@@ -322,11 +323,11 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
             </span>
             <div className="min-w-0">
               <p className="text-[10px] leading-tight text-indigo-200/90">Phát triển bởi</p>
-              <p id="vitech-name" className="mt-0.5 text-xs font-semibold leading-tight text-white">VITECH DIGITAL</p>
+              <p id={`${vitechId}-name`} className="mt-0.5 text-xs font-semibold leading-tight text-white">VITECH DIGITAL</p>
             </div>
           </div>
           <div className="inline-flex items-center gap-0.5 whitespace-nowrap text-[10px] font-semibold text-orange-100 group-hover:text-white">
-            <span id="vitech-cta">Tìm hiểu thêm</span>
+            <span id={`${vitechId}-cta`}>Tìm hiểu thêm</span>
             <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
           </div>
           <p className="col-span-2 text-[10px] leading-tight text-indigo-50/90">

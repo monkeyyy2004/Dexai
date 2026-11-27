@@ -121,9 +121,9 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, showToast 
     <div className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#F3F7FF] font-sans">
       <AuroraBackground />
 
-      <main className="relative z-10 mx-auto my-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-6 py-8 sm:px-8 lg:grid-cols-12 lg:py-0">
-        <section className="relative flex flex-col justify-center lg:col-span-7">
-          <div className="relative mb-6 max-w-lg space-y-3 sm:mb-8">
+      <main className="relative z-10 mx-auto my-auto grid w-full max-w-6xl grid-cols-1 items-center gap-5 px-4 py-6 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:py-0">
+        <section className="relative flex flex-col items-center justify-center lg:col-span-7 lg:items-start">
+          <div className="relative mb-8 hidden max-w-lg space-y-3 lg:block">
             <div className="inline-flex -translate-x-1 items-center gap-2.5 rounded-2xl border border-white/90 bg-white/70 px-4 py-2 text-xs font-medium text-slate-700 opacity-75 shadow-[0_4px_16px_rgba(37,99,235,0.06)] backdrop-blur-md transition-transform hover:translate-x-0">
               <span className="text-sm">✨</span> Tạo chiến dịch đa kênh trong 30 giây...
             </div>
@@ -143,7 +143,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, showToast 
               </div>
             </div>
           </div>
-          <div className="mb-2 flex items-center gap-2">
+          <div className="mb-2 hidden items-center gap-2 lg:flex">
             <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-blue-600" aria-hidden="true" />
             <span className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-950">THE NEXT-GEN AI MARKETING</span>
           </div>
@@ -152,17 +152,17 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, showToast 
             <div className="pointer-events-none absolute -bottom-6 left-48 h-28 w-40 rounded-full bg-sky-400/25 blur-2xl" aria-hidden="true" />
             <div className="pointer-events-none absolute right-12 top-2 h-28 w-28 rounded-full bg-indigo-500/20 blur-2xl" aria-hidden="true" />
             <h1 className="relative">
-              <img src="/dexai-logo.webp" alt="DEXAI" width={452} height={134} className="h-auto w-64 max-w-full object-contain drop-shadow-sm sm:w-[340px]" />
+              <img src="/dexai-logo.webp" alt="DEXAI" width={452} height={134} className="h-auto w-44 max-w-full object-contain drop-shadow-sm sm:w-56 lg:w-[340px]" />
             </h1>
           </div>
-          <p className="mt-3 text-xs font-medium uppercase tracking-[0.3em] text-slate-800 sm:text-sm">AUTOMATION • CONTENT • CHATBOT</p>
-          <p className="mt-4 max-w-lg text-sm leading-relaxed text-slate-800">
+          <p className="mt-3 hidden text-sm font-medium uppercase tracking-[0.3em] text-slate-800 lg:block">AUTOMATION • CONTENT • CHATBOT</p>
+          <p className="mt-4 hidden max-w-lg text-sm leading-relaxed text-slate-800 lg:block">
             Hệ điều hành Marketing AI toàn diện dành cho doanh nghiệp hiện đại. Tự động hóa sản xuất nội dung, nuôi dưỡng khách hàng và gia tăng tỷ lệ chuyển đổi.
           </p>
         </section>
 
         <section className="flex w-full justify-center lg:col-span-5" aria-labelledby="auth-title">
-          <div key={mode} className="relative w-full max-w-[430px] rounded-[24px] dex-glass-card p-7 shadow-[0_20px_50px_rgba(37,99,235,0.14),0_8px_32px_rgba(37,99,235,0.08)] ring-1 ring-white/60 sm:p-8">
+          <div key={mode} className="relative w-full max-w-[430px] rounded-[24px] dex-glass-card p-5 shadow-[0_20px_50px_rgba(37,99,235,0.14),0_8px_32px_rgba(37,99,235,0.08)] ring-1 ring-white/60 sm:p-8">
             <div className="pointer-events-none absolute -top-px left-10 right-10 h-0.5 bg-gradient-to-r from-transparent via-[#3B82F6] to-transparent opacity-60" aria-hidden="true" />
             <div className={isLogin ? 'mb-5' : 'mb-4'}>
               <h2 id="auth-title" className="text-xl font-bold tracking-tight text-[#0F172A]">

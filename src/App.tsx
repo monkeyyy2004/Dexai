@@ -1,5 +1,5 @@
 import { GlassDropdown } from './components/common/FilterToolbar';
-import React, { lazy, Suspense, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { AppSidebar, accountNavItems, projectNavItems } from './components/shell/AppSidebar';
 import { AppHeader } from './components/shell/AppHeader';
 import { AuroraBackground } from './components/layout/AuroraBackground';
@@ -17,7 +17,7 @@ import { ProjectOverviewView } from './components/views/ProjectOverviewView';
 import { Modal } from './components/common/Modal';
 import { VietQRModal } from './components/common/VietQRModal';
 import { currentTokens, currentUser as initialUser } from './mock/data';
-import { CheckCircle2, Plus } from 'lucide-react';
+import { CheckCircle2, Plus, X } from 'lucide-react';
 
 const PostsView = lazy(() => import('./components/views/PostsView').then(({ PostsView }) => ({ default: PostsView })));
 const ChatbotsView = lazy(() => import('./components/views/ChatbotsView').then(({ ChatbotsView }) => ({ default: ChatbotsView })));
@@ -34,6 +34,17 @@ export default function App() {
   // Tab đang chọn ở từng cấp độ
   const [globalNav, setGlobalNav] = useState('dashboard');
   const [projectNav, setProjectNav] = useState('overview');
+  const mobileNavRef = useRef<HTMLDialogElement>(null);
+  const [isMobileNavOpen, setMobileNavOpen] = useState(false);
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) mobileNavRef.current?.close();
+    };
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, []);
 
   // Trạng thái tài khoản & Tokens
   const [currentUser, setCurrentUser] = useState(initialUser);
@@ -115,6 +126,34 @@ export default function App() {
       ? ['DEXAI', globalNav === 'dashboard' ? 'Tổng quan' : accountNavItems.find((n: any) => n.id === globalNav)?.label || '']
       : ['DEXAI', selectedProject || 'Dự án', projectNavItems.find((n: any) => n.id === projectNav)?.label || 'Tổng quan dự án'];
 
+  const renderSidebar = (mobile = false) => (
+    <AppSidebar
+      level={level}
+      selectedProject={selectedProject}
+      projects={workspaceProjects}
+      onBackToDashboard={() => {
+        if (mobile) mobileNavRef.current?.close();
+        handleBackToDashboard();
+      }}
+      onSelectProject={(project) => {
+        if (mobile) mobileNavRef.current?.close();
+        handleSelectProject(project);
+      }}
+      activeNav={level === 'global' ? globalNav : projectNav}
+      setActiveNav={(nav) => {
+        if (mobile) mobileNavRef.current?.close();
+        if (accountNavItems.some(item => item.id === nav)) {
+          setLevel('global');
+          setGlobalNav(nav);
+        } else {
+          setLevel('project');
+          setProjectNav(nav);
+        }
+        if (mobile) window.scrollTo(0, 0);
+      }}
+    />
+  );
+
   if (!isAuthenticated) {
     return (
       <div className="relative min-h-screen bg-[#F3F7FF]">
@@ -158,35 +197,34 @@ export default function App() {
 
       {/* 1. KHÓA CỐ ĐỊNH SIDEBAR BÊN TRÁI TOÀN CHIỀU CAO MÀN HÌNH */}
       <div className="hidden md:flex fixed inset-y-0 left-0 z-30 w-[var(--dex-sidebar-width)] h-screen flex-col overflow-hidden">
-        <AppSidebar
-          level={level}
-          selectedProject={selectedProject}
-          projects={workspaceProjects}
-          onBackToDashboard={handleBackToDashboard}
-          onSelectProject={handleSelectProject}
-          activeNav={level === 'global' ? globalNav : projectNav}
-          setActiveNav={(nav) => {
-            if (['dashboard', 'projects', 'chatbots', 'connections', 'profile', 'history'].includes(nav)) {
-              if (nav === 'dashboard' && level === 'project') {
-                handleBackToDashboard();
-                return;
-              }
-              setLevel('global');
-              setGlobalNav(nav);
-              return;
-            }
-            setLevel('project');
-            setProjectNav(nav);
-          }}
-        />
+        {renderSidebar()}
       </div>
+      <dialog
+        id="mobile-navigation"
+        ref={mobileNavRef}
+        aria-label="Điều hướng DEXAI"
+        onClose={event => { if (!event.currentTarget.open) setMobileNavOpen(false); }}
+        onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
+        className="mobile-navigation fixed inset-y-0 left-0 right-auto m-0 h-dvh max-h-none w-[min(18rem,calc(100vw-2.5rem))] max-w-none overflow-hidden bg-slate-900 p-0 text-white backdrop:bg-slate-950/50 md:hidden"
+      >
+        <button type="button" aria-label="Đóng menu" autoFocus onClick={() => mobileNavRef.current?.close()}
+          className="absolute right-2 top-3 z-40 grid h-10 w-10 place-items-center rounded-full text-white hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">
+          <X className="h-5 w-5" aria-hidden="true" />
+        </button>
+        {isMobileNavOpen && renderSidebar(true)}
+      </dialog>
 
       {/* 2. VÙNG NỘI DUNG CHÍNH BÊN PHẢI */}
-      <div className="pl-[var(--dex-sidebar-width)] min-h-screen w-full flex flex-col relative z-10">
+      <div className="flex min-h-screen w-full min-w-0 flex-col pl-[var(--dex-sidebar-width)] relative z-10">
         <AppHeader
           breadcrumb={breadcrumb}
           tokenBalance={tokenBalance}
           currentUser={currentUser}
+          isMobileNavOpen={isMobileNavOpen}
+          onOpenMobileNav={() => {
+            mobileNavRef.current?.showModal();
+            setMobileNavOpen(true);
+          }}
           onOpenRechargeModal={() => setIsVietQRModalOpen(true)}
           onOpenProfile={() => openAccountPage('profile')}
           onOpenUsageHistory={() => openAccountPage('history')}
@@ -197,7 +235,7 @@ export default function App() {
         />
 
         <div className="flex-1 bg-transparent">
-          <main className="max-w-[1440px] mx-auto px-8 py-6 space-y-6">
+          <main className="mx-auto max-w-[1440px] space-y-6 px-3 py-4 sm:px-6 sm:py-6 md:px-8">
             <div
               key={level === 'global' ? `global-${globalNav}` : `project-${selectedProject}-${projectNav}`}
               className="aurora-page-transition"

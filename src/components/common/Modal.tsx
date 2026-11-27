@@ -70,7 +70,7 @@ export const Modal: React.FC<ModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
-      className="fixed inset-0 z-40 flex items-center justify-center p-4"
+      className="fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4"
     >
       {/* Backdrop */}
       <div
@@ -80,7 +80,7 @@ export const Modal: React.FC<ModalProps> = ({
       />
 
       {/* Modal Surface */}
-      <div className={`relative z-10 flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden modal-bloom ${surfaceClass}`}>
+      <div className={`relative z-10 flex max-h-[calc(100dvh-1rem)] w-full flex-col overflow-hidden modal-bloom sm:max-h-[calc(100dvh-2rem)] ${surfaceClass}`}>
         {isSplit ? (
           <>
             <h3 id={titleId} className="sr-only">{title}</h3>
@@ -89,14 +89,14 @@ export const Modal: React.FC<ModalProps> = ({
           </>
         ) : (
           <>
-            <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-100 bg-slate-50/50 px-6 py-4">
+            <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-100 bg-slate-50/50 px-4 py-4 sm:px-6">
               <div>
                 <h3 id={titleId} className="text-base font-semibold text-slate-900">{title}</h3>
                 {description && <p className="mt-0.5 text-xs text-slate-500">{description}</p>}
               </div>
               {closeButton}
             </div>
-            <div className="min-h-0 overflow-y-auto overscroll-contain p-6">{children}</div>
+            <div className="min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6">{children}</div>
           </>
         )}
       </div>

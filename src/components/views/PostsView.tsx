@@ -230,8 +230,8 @@ export const PostsView: React.FC<PostsViewProps> = ({ projectName, showToast }) 
       ) : (
         /* Bảng 6 cột */
         <div className="dex-dashboard-glass overflow-hidden">
-          <div role="region" aria-label="Danh sách bài viết có thể cuộn" tabIndex={0} className="custom-scrollbar max-h-[clamp(15rem,calc(100dvh-20rem),34rem)] overflow-auto focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700">
-            <table className="w-full border-separate border-spacing-0 text-left text-xs">
+          <div role="region" aria-label="Danh sách bài viết" tabIndex={0} className="custom-scrollbar lg:max-h-[clamp(15rem,calc(100dvh-20rem),34rem)] lg:overflow-auto focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700">
+            <table role="table" aria-label="Bài viết" className="posts-table w-full border-separate border-spacing-0 text-left text-xs">
               <thead className="sticky top-0 z-10 shadow-[0_1px_0_#e2e8f0]">
                 <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
                   <th className="py-3.5 px-4 w-24 whitespace-nowrap">HÌNH ẢNH</th>
@@ -242,9 +242,9 @@ export const PostsView: React.FC<PostsViewProps> = ({ projectName, showToast }) 
                   <th className="py-3.5 px-4 w-32 text-right whitespace-nowrap">THAO TÁC</th>
                 </tr>
               </thead>
-              <tbody className="[&>tr+tr>td]:border-t [&>tr+tr>td]:border-slate-100">
+              <tbody role="rowgroup" className="lg:[&>tr+tr>td]:border-t lg:[&>tr+tr>td]:border-slate-100">
                 {filteredPosts.map((post) => (
-                  <tr key={post.id} className="hover:bg-slate-50/70 transition-colors group">
+                  <tr role="row" key={post.id} className="hover:bg-slate-50/70 transition-colors group">
                     {/* Cột 1: HÌNH ẢNH */}
                     <td className="py-3.5 px-4 align-middle whitespace-nowrap">
                       <div className="w-16 h-12 rounded-lg overflow-hidden border border-[#E2E8F0] bg-slate-100 shrink-0">
@@ -268,7 +268,7 @@ export const PostsView: React.FC<PostsViewProps> = ({ projectName, showToast }) 
                           {post.scheduledTime}
                         </span>
                       </div>
-                      <h3 className="text-xs font-semibold text-[#0F172A] line-clamp-1 group-hover:text-[#2563EB] cursor-pointer transition-colors max-w-md">
+                      <h3 className="text-xs font-semibold text-[#0F172A] line-clamp-2 lg:line-clamp-1 group-hover:text-[#2563EB] cursor-pointer transition-colors max-w-md">
                         {post.title}
                       </h3>
                       <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5 max-w-md">
@@ -339,6 +339,7 @@ export const PostsView: React.FC<PostsViewProps> = ({ projectName, showToast }) 
                           onClick={() => handleDeletePost(post.id, post.title)}
                           className="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                           title="Xóa bài viết"
+                          aria-label={`Xóa bài viết ${post.code}`}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>

@@ -1,11 +1,13 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { ChevronDown, ChevronRight, Coins, History, LogOut, User } from 'lucide-react';
+import { ChevronDown, ChevronRight, Coins, History, LogOut, Menu, Plus, User } from 'lucide-react';
 import type { UserProfile } from '../../types';
 
 interface AppHeaderProps {
   breadcrumb: string[];
   tokenBalance: number;
   currentUser: UserProfile;
+  isMobileNavOpen: boolean;
+  onOpenMobileNav: () => void;
   onOpenRechargeModal: () => void;
   onOpenProfile: () => void;
   onOpenUsageHistory: () => void;
@@ -16,6 +18,8 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   breadcrumb,
   tokenBalance,
   currentUser,
+  isMobileNavOpen,
+  onOpenMobileNav,
   onOpenRechargeModal,
   onOpenProfile,
   onOpenUsageHistory,
@@ -48,15 +52,20 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   return (
     <header className="dex-workspace-header sticky top-0 z-30 flex h-[var(--dex-header-height)] shrink-0 select-none items-center justify-between gap-2 border-b border-white/80 px-3 backdrop-blur-md sm:gap-3 sm:px-6 md:px-7">
       {/* 1. Trái: Breadcrumb điều hướng sắc nét */}
-      <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-xs font-medium md:text-[13px]">
+      <div className="flex min-w-0 items-center gap-2">
+        <button type="button" onClick={onOpenMobileNav} aria-label="Mở menu" aria-haspopup="dialog" aria-controls="mobile-navigation" aria-expanded={isMobileNavOpen}
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white bg-white/80 text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700 md:hidden">
+          <Menu className="h-5 w-5" aria-hidden="true" />
+        </button>
+        <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-xs font-medium md:text-[13px]">
         {breadcrumb.map((b, i) => {
           const last = i === breadcrumb.length - 1;
           return (
             <React.Fragment key={`${b}-${i}`}>
-              {i > 0 && <ChevronRight className="w-3.5 h-3.5 text-slate-300 shrink-0" />}
+              {i > 0 && <ChevronRight className="hidden h-3.5 w-3.5 shrink-0 text-slate-300 md:block" />}
               <span
                 className={`truncate ${
-                  last ? 'font-semibold text-slate-800' : 'text-[#64748B] hover:text-[#0F172A]'
+                  last ? 'font-semibold text-slate-800' : 'hidden text-slate-500 md:block'
                 }`}
               >
                 {b}
@@ -64,23 +73,25 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             </React.Fragment>
           );
         })}
-      </nav>
+        </nav>
+      </div>
 
       <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         <div className="flex min-w-0 items-center gap-1.5 rounded-full border border-white/90 bg-white/85 p-1 pl-2 shadow-2xs backdrop-blur-md sm:gap-2.5 sm:pl-3 md:py-1.5 md:pl-3.5 md:pr-1.5">
           <div className="flex min-w-0 items-center gap-1.5">
             <Coins className="h-3.5 w-3.5 shrink-0 text-[#2563EB]" aria-hidden="true" />
             <span className="truncate whitespace-nowrap text-xs font-bold tabular-nums text-[#0F172A] md:text-[13px]">
-              {tokenBalance.toLocaleString('vi-VN')} Tokens
+              {tokenBalance.toLocaleString('vi-VN')}<span className="sr-only sm:not-sr-only"> Tokens</span>
             </span>
           </div>
 
           <button
             type="button"
             onClick={onOpenRechargeModal}
-            className="dex-cta shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold md:px-3.5 md:py-1.5 md:text-xs"
+            aria-label="Nạp thêm Tokens"
+            className="dex-cta inline-flex h-7 w-7 shrink-0 items-center justify-center whitespace-nowrap rounded-full text-[11px] font-semibold sm:h-auto sm:w-auto sm:px-2.5 sm:py-1 md:px-3.5 md:py-1.5 md:text-xs"
           >
-            + Nạp thêm
+            <Plus className="h-4 w-4 sm:hidden" aria-hidden="true" /><span className="hidden sm:inline">+ Nạp thêm</span>
           </button>
         </div>
 

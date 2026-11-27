@@ -374,17 +374,17 @@ export const CreatePostView: React.FC<CreatePostViewProps> = ({
         {/* ================================================================== */}
         {/* CỘT PHẢI (5 CỘT) - LIVE SOCIAL PREVIEW DÍNH CỐ ĐỊNH (STICKY TOP-6) */}
         {/* ================================================================== */}
-        <div className="lg:col-span-5 sticky top-6">
+        <div className="min-w-0 lg:sticky lg:top-[calc(var(--dex-header-height)+1rem)] lg:col-span-5">
           <div className="dex-dashboard-glass overflow-hidden">
             {/* Thanh chọn giao diện xem trước (Facebook / Instagram / TikTok) */}
-            <div className="bg-[#F8FAFC] border-b border-[#E2E8F0] p-3 flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] p-3">
               <div className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="text-xs font-bold text-[#0F172A]">Live Social Preview</span>
               </div>
 
               {/* Tabs chuyển đổi Mockup */}
-              <div className="flex items-center gap-1 bg-white p-0.5 rounded-lg border border-[#E2E8F0]">
+              <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white p-0.5">
                 {[
                   { id: 'facebook', label: 'Facebook' },
                   { id: 'instagram', label: 'Instagram' },

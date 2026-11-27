@@ -743,7 +743,7 @@ export const CreateChatbotView: React.FC<CreateChatbotViewProps> = ({
                 {/* BONG BÓNG CHAT NỔI DEXAI & CỬA SỔ CHAT TƯƠNG TÁC THỰC TẾ */}
                 {/* ========================================================== */}
                 <div
-                  className={`absolute bottom-4 ${
+                  className={`absolute bottom-4 max-w-[calc(100%-2rem)] ${
                     widgetPosition === 'bottom-left' ? 'left-4' : 'right-4'
                   } z-30 flex flex-col ${
                     widgetPosition === 'bottom-left' ? 'items-start' : 'items-end'
@@ -751,7 +751,7 @@ export const CreateChatbotView: React.FC<CreateChatbotViewProps> = ({
                 >
                   {/* CỬA SỔ CHAT KHI ĐƯỢC MỞ */}
                   {isChatOpen && (
-                    <div className="w-[310px] sm:w-[330px] h-[450px] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col mb-3 animate-in fade-in zoom-in-95 duration-150">
+                    <div className="mb-3 flex h-[360px] w-[310px] max-w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:h-[450px] sm:w-[330px]">
                       {/* Header widget */}
                       <div
                         className="p-3 text-white flex items-center justify-between transition-colors"
