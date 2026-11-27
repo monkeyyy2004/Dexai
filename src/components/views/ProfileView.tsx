@@ -1,3 +1,4 @@
+import { PageHeader } from '../common/PageHeader';
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { CalendarDays, Camera, CheckCircle2, Clock, Copy, Hash, History, LockKeyhole, Mail, Pencil, Phone, Plus, Shield, User, type LucideIcon } from 'lucide-react';
 import type { UserProfile } from '../../types';
@@ -94,12 +95,9 @@ export function ProfileView({ currentUser, tokenExpiryDate, tokenEmailNotificati
 
   return (
     <div className="space-y-6 font-sans">
-      <header>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Hồ sơ cá nhân</h1>
-        <p className="mt-1 text-sm text-slate-700">Quản lý thông tin tài khoản và tùy chọn của bạn.</p>
-      </header>
+      <PageHeader title="Hồ sơ cá nhân" description="Quản lý thông tin và tùy chọn tài khoản." />
 
-      <section aria-label="Tóm tắt hồ sơ" className="dex-glass-card flex flex-col justify-between gap-4 rounded-[24px] p-5 shadow-sm sm:flex-row sm:items-center sm:p-6">
+      <section aria-label="Tóm tắt hồ sơ" className="dex-dashboard-glass flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
         <div className="flex min-w-0 items-center gap-4">
           <div className="relative shrink-0">
             <div className="grid h-16 w-16 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-[#2979FF] via-[#3B5BDB] to-[#5B57D9] text-2xl font-bold text-white ring-2 ring-white" aria-hidden="true">
@@ -129,7 +127,7 @@ export function ProfileView({ currentUser, tokenExpiryDate, tokenEmailNotificati
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <section aria-labelledby="profile-info-heading" className="dex-glass-card min-w-0 rounded-[24px] p-5 sm:p-6 lg:col-span-7">
+        <section aria-labelledby="profile-info-heading" className="dex-dashboard-glass min-w-0 p-5 sm:p-6 lg:col-span-7">
           <div className="mb-4 flex items-center gap-3">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-800"><User className="h-5 w-5" aria-hidden="true" /></span>
             <h2 id="profile-info-heading" className="font-bold text-slate-900">Thông tin cá nhân</h2>
@@ -163,7 +161,7 @@ export function ProfileView({ currentUser, tokenExpiryDate, tokenEmailNotificati
           </div>
         </section>
 
-        <section aria-labelledby="profile-activity-heading" className="dex-glass-card min-w-0 rounded-[24px] p-5 sm:p-6 lg:col-span-5">
+        <section aria-labelledby="profile-activity-heading" className="dex-dashboard-glass min-w-0 p-5 sm:p-6 lg:col-span-5">
           <div className="mb-4 flex items-center gap-3">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-indigo-50 text-indigo-800"><Shield className="h-5 w-5" aria-hidden="true" /></span>
             <h2 id="profile-activity-heading" className="font-bold text-slate-900">Tài khoản &amp; Hoạt động</h2>

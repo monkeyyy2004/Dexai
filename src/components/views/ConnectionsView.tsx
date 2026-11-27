@@ -1,3 +1,4 @@
+import { PageHeader } from '../common/PageHeader';
 import React, { useState } from 'react';
 import {
   ArrowLeft,
@@ -94,7 +95,6 @@ const connectActionClass = 'dex-cta mt-5 rounded-xl px-4 py-2.5 text-xs font-sem
 
 export const ConnectionsView: React.FC<ConnectionsViewProps> = ({ showToast, platforms, setPlatforms }) => {
   const [choosingPlatform, setChoosingPlatform] = useState(false);
-  const connectedCount = platforms.filter((platform) => platform.connected).length;
 
   const toggleConnection = (id: string, name: string) => {
     const connection = platforms.find((item) => item.id === id);
@@ -124,20 +124,11 @@ export const ConnectionsView: React.FC<ConnectionsViewProps> = ({ showToast, pla
   if (choosingPlatform) {
     return (
       <div className="space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200/80 pb-4">
-          <div>
-            <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-blue-900">Quản lý kết nối</p>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">Chọn nền tảng</h1>
-            <p className="mt-1 text-sm text-slate-700">Chọn nền tảng xã hội mà bạn muốn kết nối.</p>
-          </div>
-          <button type="button" onClick={() => setChoosingPlatform(false)} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/85 px-4 py-2.5 text-xs font-semibold text-slate-800 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700">
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Quay lại
-          </button>
-        </div>
+        <PageHeader title="Chọn nền tảng" description="Chọn mạng xã hội bạn muốn kết nối." actions={<button type="button" onClick={() => setChoosingPlatform(false)} className="dex-page-secondary"><ArrowLeft className="h-4 w-4" /> Quay lại</button>} />
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {connectorPlatforms.map((platform) => (
-            <section key={platform.id} className="dex-glass-card flex flex-col items-center rounded-[22px] p-6 text-center">
+            <section key={platform.id} className="dex-dashboard-glass flex flex-col items-center p-6 text-center">
               <SocialBrandIcon name={platform.name} size={44} className="mb-4 rounded-xl" />
               <h2 className="text-lg font-bold text-slate-900">{platform.name}</h2>
               <p className="mt-2 max-w-[30ch] flex-1 text-sm leading-relaxed text-slate-600">{platform.description}</p>
@@ -158,34 +149,16 @@ export const ConnectionsView: React.FC<ConnectionsViewProps> = ({ showToast, pla
 
   return (
     <div className="space-y-6">
-      {/* HEADER: QUẢN LÝ KẾT NỐI */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-        <div>
-          <h1 className="text-xl font-semibold text-[#0F172A]">
-            Quản lý kết nối mạng xã hội
-          </h1>
-          <p className="text-xs text-slate-500 mt-1 font-medium">
-            Quản trị token ủy quyền API đăng bài và cấp phép đọc bình luận cho các kênh truyền thông.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 ">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            {connectedCount}/{platforms.length} kênh đã kết nối
-          </span>
-          <button type="button" onClick={() => setChoosingPlatform(true)} className="dex-cta inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold">
-            <Plus className="h-4 w-4" aria-hidden="true" /> Tạo kết nối
-          </button>
-        </div>
-      </div>
+      <PageHeader title="Quản lý kết nối" description="Kết nối và quản lý các tài khoản mạng xã hội." actions={<>
+          <button type="button" onClick={() => setChoosingPlatform(true)} className="dex-page-primary"><Plus className="h-4 w-4" /> Tạo kết nối</button>
+        </>} />
 
       {/* LƯỚI THẺ KẾT NỐI CÁC NỀN TẢNG (NỀN #F5F8FD) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {platforms.map((item) => (
           <div
             key={item.id}
-            className="dex-glass-card rounded-[22px] p-6 transition-all duration-300 flex flex-col justify-between shadow-[0_8px_32px_rgba(37,99,235,0.08)] hover:shadow-[0_12px_36px_rgba(37,99,235,0.14)] hover:-translate-y-1 hover:bg-white/90"
+            className="dex-dashboard-glass p-6 transition-all duration-300 flex flex-col justify-between hover:shadow-[0_12px_36px_rgba(37,99,235,0.14)] hover:-translate-y-1 hover:bg-white/90"
           >
             <div>
               {/* Header kênh */}
@@ -233,7 +206,7 @@ export const ConnectionsView: React.FC<ConnectionsViewProps> = ({ showToast, pla
               </div>
 
               {/* Thời hạn Token API */}
-              <div className="mt-3.5 p-3 bg-white rounded-xl dex-card border border-[#E2E8F0]  flex items-center justify-between text-[11px]">
+              <div className="dex-dashboard-glass mt-3.5 p-3 flex items-center justify-between text-[11px]">
                 <span className="text-slate-500 font-medium">Hạn Token:</span>
                 <span className={`font-semibold tabular-nums ${item.connected ? 'text-[#0F172A]' : 'text-slate-400'}`}>
                   {item.tokenExpiry}
@@ -295,7 +268,7 @@ export const ConnectionsView: React.FC<ConnectionsViewProps> = ({ showToast, pla
       </div>
 
       {/* THÔNG BÁO BẢO MẬT ENTERPRISE */}
-      <div className="border border-[#E2E8F0] bg-white rounded-xl dex-card p-4.5 flex items-start gap-3 ">
+      <div className="dex-dashboard-glass p-4.5 flex items-start gap-3">
         <ShieldCheck className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" />
         <div className="text-xs text-[#0F172A] leading-relaxed">
           <span className="font-semibold">Bảo mật chuẩn Enterprise OAuth 2.0: </span>

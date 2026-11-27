@@ -1,3 +1,4 @@
+import { PageHeader } from '../common/PageHeader';
 import { useState, type FormEvent } from 'react';
 import { Image as ImageIcon, Plus, Save, Trash2, Upload } from 'lucide-react';
 import { Modal } from '../common/Modal';
@@ -86,23 +87,12 @@ export function ProjectConfigView({ projectName, showToast, onDeleteProject }: P
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
-        <div>
-          <h1 className="text-xl font-semibold text-slate-900">Cấu hình chung</h1>
-          <p className="mt-1 text-xs text-slate-600">Quản lý thông tin, nhận diện thương hiệu và tài khoản mạng xã hội của {projectName}.</p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setIsDeleteModalOpen(true)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-rose-300 px-3.5 py-2 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-50"
-        >
-          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-          Xóa dự án
-        </button>
-      </header>
+      <PageHeader title="Cấu hình chung" description={ `Quản lý nhận diện và tài khoản mạng xã hội của ${projectName}.` } actions={<>
+          <button type="button" onClick={() => setIsDeleteModalOpen(true)} className="dex-page-danger"><Trash2 className="h-4 w-4" /> Xóa dự án</button>
+        </>} />
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* CỘT TRÁI (7 CỘT): Thông tin & Nhận diện dự án */}
-        <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-xl p-5 dex-card space-y-4">
+        <div className="dex-dashboard-glass lg:col-span-7 p-5 space-y-4">
           <div className="pb-3 border-b border-[#E2E8F0]">
             <h2 className="text-sm font-semibold text-[#0F172A]">
               Thông tin &amp; Nhận diện dự án
@@ -159,7 +149,7 @@ export function ProjectConfigView({ projectName, showToast, onDeleteProject }: P
           </form>
         </div>
 
-        <div className="dex-card space-y-4 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-5">
+        <div className="dex-dashboard-glass space-y-4 p-5 lg:col-span-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
             <div>
               <h2 className="text-sm font-semibold text-slate-900">Tài khoản mạng xã hội (Connectors)</h2>

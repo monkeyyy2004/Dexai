@@ -37,7 +37,7 @@ export interface NavItem {
 // CẤP 1 (TẤT CẢ DỰ ÁN)
 // ============================================================================
 export const globalWorkNavItems: NavItem[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'dashboard', label: 'Tổng quan', icon: LayoutDashboard },
   { id: 'projects', label: 'Danh sách dự án', icon: FolderKanban },
   { id: 'chatbots', label: 'AI Chatbots', icon: Bot, badge: 'BETA' },
 ];
@@ -63,7 +63,7 @@ export const projectWorkNavItems: NavItem[] = [
 
 // Nhóm 2 - "CẤU HÌNH":
 export const projectAccountNavItems: NavItem[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'dashboard', label: 'Tổng quan', icon: LayoutDashboard },
   { id: 'chatbots', label: 'AI Chatbots', icon: Bot, badge: 'BETA' },
   { id: 'connections', label: 'Quản lý kết nối', icon: Share2 },
   { id: 'profile', label: 'Hồ sơ cá nhân', icon: User },
@@ -199,12 +199,13 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
     >
       {/* 1. Header Logo */}
       <div className="h-[var(--dex-desktop-header-height)] px-5 flex items-center border-b border-white/10 shrink-0 relative z-10">
-        <div className="flex items-center">
+        <div className="flex items-center gap-2.5">
           <img
             src="/dexai-logo.webp"
             alt="DEXAI"
             className="h-9 w-auto object-contain brightness-0 invert drop-shadow-sm"
           />
+          <span className="shrink-0 rounded-full border border-white/[0.15] bg-white/10 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-blue-200">v1.1.0</span>
         </div>
       </div>
 

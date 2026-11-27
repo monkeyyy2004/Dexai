@@ -1,7 +1,7 @@
+import { GlassDropdown } from './components/common/FilterToolbar';
 import React, { lazy, Suspense, useState } from 'react';
 import { AppSidebar, accountNavItems, projectNavItems } from './components/shell/AppSidebar';
 import { AppHeader } from './components/shell/AppHeader';
-import { AppFooter } from './components/shell/AppFooter';
 import { AuroraBackground } from './components/layout/AuroraBackground';
 import { GlobalDashboardView } from './components/views/GlobalDashboardView';
 import { ProjectsListView } from './components/views/ProjectsListView';
@@ -44,7 +44,6 @@ export default function App() {
   // Trạng thái Modals
   const [isCreateProjectModalOpen, setIsCreateProjectModalOpen] = useState(false);
   const [isVietQRModalOpen, setIsVietQRModalOpen] = useState(false);
-  const [isDocsModalOpen, setIsDocsModalOpen] = useState(false);
   const [isSupportModalOpen, setIsSupportModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -142,7 +141,7 @@ export default function App() {
   }
 
   return (
-    <div className="dex-workspace min-h-screen text-[#0F172A] font-sans antialiased selection:bg-blue-100 selection:text-blue-900 flex relative overflow-x-hidden">
+    <div className="dex-workspace min-h-screen text-[#0F172A] font-sans antialiased selection:bg-blue-100 selection:text-blue-900 flex relative overflow-x-clip">
       <AuroraBackground />
 
       {/* Toast */}
@@ -191,7 +190,6 @@ export default function App() {
           onOpenRechargeModal={() => setIsVietQRModalOpen(true)}
           onOpenProfile={() => openAccountPage('profile')}
           onOpenUsageHistory={() => openAccountPage('history')}
-          onSearchClick={() => showToast('Tìm kiếm nhanh (⌘K) sẽ sớm ra mắt')}
           onLogout={() => {
             setIsAuthenticated(false);
             showToast('Bạn đã đăng xuất khỏi hệ thống DEXAI.');
@@ -199,7 +197,7 @@ export default function App() {
         />
 
         <div className="flex-1 bg-transparent">
-          <main className="max-w-[1440px] mx-auto px-8 pt-6 pb-14 space-y-6">
+          <main className="max-w-[1440px] mx-auto px-8 py-6 space-y-6">
             <div
               key={level === 'global' ? `global-${globalNav}` : `project-${selectedProject}-${projectNav}`}
               className="aurora-page-transition"
@@ -323,7 +321,6 @@ export default function App() {
                 </>
               )}
             </div>
-            <AppFooter />
           </main>
         </div>
       </div>
@@ -355,17 +352,7 @@ export default function App() {
             <label className="block font-bold text-[#0D254C] mb-1.5">
               Ngành nghề / Lĩnh vực hoạt động
             </label>
-            <select
-              value={newProjectCategory}
-              onChange={(e) => setNewProjectCategory(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-xs border border-slate-300 rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#2563EB] bg-white font-semibold text-[#0D254C]"
-            >
-              <option value="Bán lẻ & Dịch vụ">Bán lẻ & Dịch vụ</option>
-              <option value="F&B & Ẩm thực">F&B & Ẩm thực</option>
-              <option value="Ô tô & Bất động sản">Ô tô & Bất động sản</option>
-              <option value="Giải pháp Chuyển đổi số & AI">Giải pháp Chuyển đổi số & AI</option>
-              <option value="Thời trang & Mỹ phẩm">Thời trang & Mỹ phẩm</option>
-            </select>
+            <GlassDropdown label="Ngành nghề" value={newProjectCategory} onChange={setNewProjectCategory} options={[{"value":"Bán lẻ & Dịch vụ","label":"Bán lẻ & Dịch vụ"},{"value":"F&B & Ẩm thực","label":"F&B & Ẩm thực"},{"value":"Ô tô & Bất động sản","label":"Ô tô & Bất động sản"},{"value":"Giải pháp Chuyển đổi số & AI","label":"Giải pháp Chuyển đổi số & AI"},{"value":"Thời trang & Mỹ phẩm","label":"Thời trang & Mỹ phẩm"}]} />
           </div>
 
           <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
@@ -394,26 +381,6 @@ export default function App() {
         onClose={() => setIsVietQRModalOpen(false)}
         onDemoComplete={handleAddTokens}
       />
-
-      {/* MODAL: TÀI LIỆU */}
-      <Modal
-        isOpen={isDocsModalOpen}
-        onClose={() => setIsDocsModalOpen(false)}
-        title="Tài liệu hướng dẫn nền tảng DEXAI"
-        description="Khám phá các hướng dẫn sử dụng tính năng và tối ưu hóa chuyển đổi"
-        maxWidth="md"
-      >
-        <div className="space-y-3 text-xs">
-          <div className="p-3 bg-slate-50 border border-slate-200 rounded-[14px]">
-            <div className="font-bold text-[#0D254C]">Kết nối Facebook, TikTok & Zalo OA</div>
-            <div className="text-[11px] text-slate-500 mt-0.5">Cách cấp quyền API cho các kênh mạng xã hội.</div>
-          </div>
-          <div className="p-3 bg-slate-50 border border-slate-200 rounded-[14px]">
-            <div className="font-bold text-[#0D254C]">Hướng dẫn cấu hình AI Chatbot chốt đơn 24/7</div>
-            <div className="text-[11px] text-slate-500 mt-0.5">Tạo kịch bản tư vấn thông minh cho khách hàng.</div>
-          </div>
-        </div>
-      </Modal>
 
       {/* MODAL: HỖ TRỢ */}
       <Modal

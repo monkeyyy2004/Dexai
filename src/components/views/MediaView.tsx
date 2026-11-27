@@ -1,10 +1,9 @@
+import { FilterToolbar, FilterSegments, GlassDropdown, FilterSearch } from '../common/FilterToolbar';
+import { PageHeader } from '../common/PageHeader';
 import React, { useState } from 'react';
 import {
   Upload,
   Sparkles,
-  Search,
-  LayoutGrid,
-  List,
   Download,
   Trash2,
   Copy,
@@ -38,12 +37,13 @@ export const MediaView: React.FC<MediaViewProps> = ({ showToast }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedType, setSelectedType] = useState<'all' | 'image' | 'video'>('all');
   const [selectedSource, setSelectedSource] = useState<string>('all');
-  const [dateFilter, setDateFilter] = useState('');
   const [sortBy, setSortBy] = useState<'newest' | 'oldest' | 'size'>('newest');
 
   // Xem trước & Modal tạo ảnh AI
   const [previewItem, setPreviewItem] = useState<MediaItem | null>(null);
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
+  const [imageAspectRatio, setImageAspectRatio] = useState("1:1");
+  const [imageStyle, setImageStyle] = useState("photo");
   const [aiImagePrompt, setAiImagePrompt] = useState('Xe điện VinFast VF 7 Plus màu xanh Midnight trên đường phố hiện đại Sài Gòn, ánh sáng hoàng hôn điện ảnh 8K');
   const [isGeneratingAi, setIsGeneratingAi] = useState(false);
 
@@ -156,168 +156,52 @@ export const MediaView: React.FC<MediaViewProps> = ({ showToast }) => {
       return false;
     }
     return true;
+  }).sort((a, b) => {
+    if (sortBy === 'size') {
+      const sizeInKb = (size: string) => Number.parseFloat(size) * (size.includes('MB') ? 1024 : 1);
+      return sizeInKb(b.size) - sizeInKb(a.size);
+    }
+    return sortBy === 'oldest' ? mediaList.indexOf(b) - mediaList.indexOf(a) : 0;
   });
 
   return (
     <div className="space-y-6">
-      {/* ==================================================================== */}
-      {/* 1. HEADER TRANG: Breadcrumb + Tiêu đề + 2 Nút tác vụ */}
-      {/* ==================================================================== */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
-        <div>
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB] mb-1">
-            MEDIA LIBRARY
-          </div>
-          <h1 className="text-xl font-semibold text-[#0F172A]">Thư viện Media</h1>
-          <p className="text-xs text-slate-500 mt-0.5 font-medium">
-            Quản lý và sử dụng hình ảnh, video trong dự án của bạn.
-          </p>
-        </div>
-
-        {/* 2 nút góc phải: Tải lên (viền mảnh) & Tạo ảnh với AI (#2563EB) */}
-        <div className="flex items-center gap-2.5">
-          <label
-            htmlFor="media-upload-input"
-            className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#E2E8F0] hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors shadow-2xs"
-          >
-            <Upload className="w-3.5 h-3.5 text-slate-500" />
-            <span>Tải lên</span>
-          </label>
-          <input
-            id="media-upload-input"
-            type="file"
-            multiple
-            accept="image/*,video/*"
-            className="hidden"
-            onChange={(e) => {
-              const files = e.target.files;
-              if (files && files.length > 0) {
-                if (showToast) showToast(`Đã tải lên thành công ${files.length} tệp media!`);
-              }
-            }}
-          />
-
-          <button
-            type="button"
-            onClick={() => setIsAiModalOpen(true)}
-            className="dex-cta inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Tạo ảnh với AI</span>
-          </button>
-        </div>
-      </div>
+      <PageHeader title="Quản lý hình ảnh" description="Quản lý hình ảnh và video của dự án." actions={<>
+          <label htmlFor="media-upload-input" className="dex-page-secondary cursor-pointer"><Upload className="h-4 w-4" /> Tải lên</label>
+          <input id="media-upload-input" type="file" multiple accept="image/*,video/*" className="hidden" onChange={event => {
+            const count = event.target.files?.length;
+            if (count) showToast?.(`Đã tải lên thành công ${count} tệp media!`);
+          }} />
+          <button type="button" onClick={() => setIsAiModalOpen(true)} className="dex-page-primary"><Sparkles className="h-4 w-4" /> Tạo ảnh với AI</button>
+        </>} />
 
       {/* ==================================================================== */}
       {/* 2. THANH TÌM KIẾM & BỘ LỌC ĐA NĂNG */}
       {/* ==================================================================== */}
-      <div className="bg-white border border-[#E2E8F0] rounded-xl p-3.5 dex-card flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-        {/* Tìm kiếm theo câu lệnh AI, tên file */}
-        <div className="relative min-w-[260px] flex-1">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Tìm kiếm theo câu lệnh AI, tên file..."
-            className="w-full pl-8 pr-3 py-1.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-xs text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
-          />
-        </div>
-
-        {/* Cụm bộ lọc: Tab loại tệp, Nguồn, Khoảng ngày, Sắp xếp, Grid/List */}
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Tab loại tệp: Tất cả, Hình ảnh, Video */}
-          <div className="flex items-center gap-1 bg-[#F8FAFC] border border-[#E2E8F0] p-1 rounded-lg shrink-0">
-            {[
-              { id: 'all', label: 'Tất cả' },
-              { id: 'image', label: 'Hình ảnh' },
-              { id: 'video', label: 'Video' },
-            ].map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setSelectedType(t.id as any)}
-                className={`px-2.5 py-0.5 rounded text-xs font-medium transition-all ${
-                  selectedType === t.id
-                    ? 'bg-white text-[#2563EB] shadow-2xs font-semibold'
-                    : 'text-slate-600 hover:text-[#0F172A]'
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Bộ lọc Tất cả nguồn */}
-          <select
-            value={selectedSource}
-            onChange={(e) => setSelectedSource(e.target.value)}
-            className="px-2.5 py-1.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-xs text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
-          >
-            <option value="all">Tất cả nguồn</option>
-            <option value="upload">Upload thủ công</option>
-            <option value="ai">Sinh từ AI</option>
-            <option value="canva">Thiết kế Canva</option>
-          </select>
-
-          {/* Chọn khoảng ngày (dd/mm/yyyy) */}
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Khoảng ngày (dd/mm/yyyy)"
-              value={dateFilter}
-              onChange={(e) => setDateFilter(e.target.value)}
-              className="px-2.5 py-1.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-xs text-slate-700 placeholder-slate-400 w-40 focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
-            />
-          </div>
-
-          {/* Sắp xếp: Mới nhất trước */}
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as any)}
-            className="px-2.5 py-1.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-xs text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
-          >
-            <option value="newest">Mới nhất trước</option>
-            <option value="oldest">Cũ nhất trước</option>
-            <option value="size">Dung lượng lớn nhất</option>
-          </select>
-
-          {/* Nút chuyển chế độ xem Lưới / Danh sách (Grid / List) */}
-          <div className="flex items-center gap-1 bg-[#F8FAFC] border border-[#E2E8F0] p-1 rounded-lg shrink-0">
-            <button
-              type="button"
-              onClick={() => setViewMode('grid')}
-              className={`p-1 rounded transition-colors ${
-                viewMode === 'grid'
-                  ? 'bg-white text-[#2563EB] shadow-2xs'
-                  : 'text-slate-400 hover:text-[#0F172A]'
-              }`}
-              title="Chế độ xem lưới"
-            >
-              <LayoutGrid className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('list')}
-              className={`p-1 rounded transition-colors ${
-                viewMode === 'list'
-                  ? 'bg-white text-[#2563EB] shadow-2xs'
-                  : 'text-slate-400 hover:text-[#0F172A]'
-              }`}
-              title="Chế độ xem danh sách"
-            >
-              <List className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-      </div>
+      <FilterToolbar>
+        <FilterSearch value={searchQuery} onChange={setSearchQuery} placeholder="Tìm theo tên tệp hoặc câu lệnh AI…" />
+        <FilterSegments label="Loại tệp" value={selectedType} onChange={setSelectedType} options={[
+          { value: 'all', label: 'Tất cả' }, { value: 'image', label: 'Hình ảnh' }, { value: 'video', label: 'Video' },
+        ]} />
+        <GlassDropdown label="Nguồn" value={selectedSource} onChange={setSelectedSource} options={[
+          { value: 'all', label: 'Tất cả nguồn' }, { value: 'upload', label: 'Tải lên' },
+          { value: 'ai', label: 'Tạo bằng AI' }, { value: 'canva', label: 'Thiết kế Canva' },
+        ]} />
+        <GlassDropdown label="Sắp xếp" value={sortBy} onChange={setSortBy} options={[
+          { value: 'newest', label: 'Mới nhất trước' }, { value: 'oldest', label: 'Cũ nhất trước' },
+          { value: 'size', label: 'Dung lượng lớn nhất' },
+        ]} />
+        <FilterSegments label="Chế độ xem tệp" value={viewMode} onChange={setViewMode} options={[
+          { value: 'grid', label: 'Lưới' }, { value: 'list', label: 'Danh sách' },
+        ]} />
+      </FilterToolbar>
 
       {/* ==================================================================== */}
       {/* 3. VÙNG HIỂN THỊ MEDIA (GRID / LIST HOẶC EMPTY STATE) */}
       {/* ==================================================================== */}
       {filteredMedia.length === 0 ? (
         /* Empty State */
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-12 text-center dex-empty flex flex-col items-center justify-center">
+        <div className="dex-dashboard-glass p-12 text-center dex-empty flex flex-col items-center justify-center">
           <div className="w-14 h-14 rounded-xl bg-slate-50 border border-[#E2E8F0] flex items-center justify-center text-slate-400 mb-3">
             <ImageIcon className="w-6 h-6" />
           </div>
@@ -342,7 +226,7 @@ export const MediaView: React.FC<MediaViewProps> = ({ showToast }) => {
           {filteredMedia.map((item) => (
             <div
               key={item.id}
-              className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden dex-card group flex flex-col justify-between transition-all hover:border-[#2563EB]"
+              className="dex-dashboard-glass overflow-hidden group flex flex-col justify-between transition-all hover:border-[#2563EB]"
             >
               <div className="relative aspect-square overflow-hidden bg-slate-100">
                 <img
@@ -421,7 +305,7 @@ export const MediaView: React.FC<MediaViewProps> = ({ showToast }) => {
         </div>
       ) : (
         /* CHẾ ĐỘ XEM DANH SÁCH (LIST) */
-        <div className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden dex-card">
+        <div className="dex-dashboard-glass overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
@@ -504,19 +388,11 @@ export const MediaView: React.FC<MediaViewProps> = ({ showToast }) => {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block font-semibold text-[#0F172A] mb-1.5">Tỷ lệ khung hình</label>
-              <select className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white text-[#0F172A] font-medium">
-                <option value="1:1">1:1 (Vuông - Feed Facebook/Instagram)</option>
-                <option value="9:16">9:16 (Dọc - Story/TikTok/Reel)</option>
-                <option value="16:9">16:9 (Ngang - Website/Banner)</option>
-              </select>
+              <GlassDropdown label="Tỷ lệ khung hình" value={imageAspectRatio} onChange={setImageAspectRatio} options={[{"value":"1:1","label":"1:1 (Vuông - Feed Facebook/Instagram)"},{"value":"9:16","label":"9:16 (Dọc - Story/TikTok/Reel)"},{"value":"16:9","label":"16:9 (Ngang - Website/Banner)"}]} />
             </div>
             <div>
               <label className="block font-semibold text-[#0F172A] mb-1.5">Phong cách nghệ thuật</label>
-              <select className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white text-[#0F172A] font-medium">
-                <option value="photo">Chụp ảnh thực tế (Photorealistic 8K)</option>
-                <option value="studio">Chụp Studio sản phẩm cao cấp</option>
-                <option value="3d">Đồ họa 3D Render tương lai</option>
-              </select>
+              <GlassDropdown label="Phong cách ảnh" value={imageStyle} onChange={setImageStyle} options={[{"value":"photo","label":"Chụp ảnh thực tế (Photorealistic 8K)"},{"value":"studio","label":"Chụp Studio sản phẩm cao cấp"},{"value":"3d","label":"Đồ họa 3D Render tương lai"}]} />
             </div>
           </div>
 

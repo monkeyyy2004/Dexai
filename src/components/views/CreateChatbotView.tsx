@@ -1,3 +1,4 @@
+import { PageHeader } from '../common/PageHeader';
 import { buildEmbedCode, previewReply, sampleKnowledge } from '../../lib/chatbotPreview';
 import React, { useState } from 'react';
 import {
@@ -196,65 +197,10 @@ export const CreateChatbotView: React.FC<CreateChatbotViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* ==================================================================== */}
-      {/* 1. HEADER TRANG: Breadcrumb + Tiêu đề + Nút hành động */}
-      {/* ==================================================================== */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB] mb-1">
-            <span className="cursor-pointer hover:underline" onClick={onBack}>
-              AI Chatbots
-            </span>
-            <span className="text-slate-300">/</span>
-            <span className="text-slate-500">Cấu hình Chatbot</span>
-          </div>
-          <h1 className="text-xl font-semibold text-[#0F172A]">Tạo Chatbot mới</h1>
-          <p className="text-xs text-slate-500 mt-0.5 font-medium">
-            Thiết lập chatbot tư vấn khách hàng trên website qua 2 bước đơn giản.
-          </p>
-        </div>
-
-        {/* Cụm nút tác vụ trên Header */}
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={onBack}
-            className="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-700 bg-white border border-[#E2E8F0] hover:bg-slate-50 transition-colors"
-          >
-            ← Danh sách
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (showToast) showToast('Đã lưu cấu hình bản nháp thành công!');
-            }}
-            className="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-700 bg-white border border-[#E2E8F0] hover:bg-slate-50 transition-colors"
-          >
-            Lưu nháp
-          </button>
-
-          {currentStep === 1 ? (
-            <button
-              type="button"
-              onClick={() => setCurrentStep(2)}
-              className="dex-cta px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"
-            >
-              <span>Tiếp tục</span>
-              <span>→</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={handleFinishPublish}
-              className="dex-cta px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"
-            >
-              <Check className="w-3.5 h-3.5" />
-              <span>Lưu chatbot</span>
-            </button>
-          )}
-        </div>
-      </div>
+      <PageHeader title="Tạo chatbot" description="Thiết lập chatbot và xem trước widget trên website." actions={<>
+          <button type="button" onClick={onBack} className="dex-page-secondary">Quay lại</button>
+          <button type="button" onClick={currentStep === 1 ? () => setCurrentStep(2) : handleFinishPublish} className="dex-page-primary">{currentStep === 1 ? 'Tiếp tục' : 'Lưu chatbot'}</button>
+        </>} />
 
       {/* ==================================================================== */}
       {/* STEPPER 2 BƯỚC: 2 THẺ CHIA ĐÔI */}
@@ -321,7 +267,7 @@ export const CreateChatbotView: React.FC<CreateChatbotViewProps> = ({
           {/* HÀNG TRÊN: 4 CỘT TRÁI (NHẬN DIỆN) : 8 CỘT PHẢI (HƯỚNG DẪN) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* CỘT TRÁI (4 CỘT) - Thẻ Nhận diện chatbot */}
-            <div className="lg:col-span-4 bg-white border border-[#E2E8F0] rounded-xl p-5 dex-card space-y-4">
+            <div className="dex-dashboard-glass lg:col-span-4 p-5 space-y-4">
               <div className="flex items-center gap-2 pb-3 border-b border-[#E2E8F0]">
                 <Bot className="w-4 h-4 text-[#2563EB]" />
                 <h2 className="text-sm font-semibold text-[#0F172A]">Nhận diện chatbot</h2>
@@ -415,7 +361,7 @@ export const CreateChatbotView: React.FC<CreateChatbotViewProps> = ({
             </div>
 
             {/* CỘT PHẢI (8 CỘT) - Thẻ Hướng dẫn cho chatbot */}
-            <div className="lg:col-span-8 bg-white border border-[#E2E8F0] rounded-xl p-5 dex-card flex flex-col justify-between space-y-4">
+            <div className="dex-dashboard-glass lg:col-span-8 p-5 flex flex-col justify-between space-y-4">
               <div>
                 <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
                   <div className="flex items-center gap-2">
@@ -531,7 +477,7 @@ export const CreateChatbotView: React.FC<CreateChatbotViewProps> = ({
           </div>
 
           {/* HÀNG DƯỚI (12 CỘT FULL): THẺ KIẾN THỨC CỦA CHATBOT */}
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 dex-card space-y-3">
+          <div className="dex-dashboard-glass p-5 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E2E8F0]">
               <div>
                 <h2 className="text-sm font-semibold text-[#0F172A] flex items-center gap-2">
@@ -581,7 +527,7 @@ export const CreateChatbotView: React.FC<CreateChatbotViewProps> = ({
           {/* CỘT TRÁI (7 CỘT): TÙY BIẾN WIDGET & MÃ NHÚNG SCRIPT */}
           <div className="lg:col-span-7 space-y-6">
             {/* THẺ 1: TÙY BIẾN GIAO DIỆN WIDGET */}
-            <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 dex-card space-y-4">
+            <div className="dex-dashboard-glass p-5 space-y-4">
               <div className="flex items-center gap-2 pb-3 border-b border-[#E2E8F0]">
                 <Settings className="w-4 h-4 text-[#2563EB]" />
                 <h2 className="text-sm font-semibold text-[#0F172A]">Tùy biến giao diện Widget</h2>
@@ -675,7 +621,7 @@ export const CreateChatbotView: React.FC<CreateChatbotViewProps> = ({
             </div>
 
             {/* THẺ 2: MÃ NHÚNG WEBSITE (<SCRIPT>) */}
-            <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 dex-card space-y-3">
+            <div className="dex-dashboard-glass p-5 space-y-3">
               <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
                 <div>
                   <h2 className="text-sm font-semibold text-[#0F172A] flex items-center gap-2">

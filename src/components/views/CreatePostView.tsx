@@ -1,3 +1,5 @@
+import { GlassDropdown } from '../common/FilterToolbar';
+import { PageHeader } from '../common/PageHeader';
 import React, { useState } from 'react';
 import {
   ArrowLeft,
@@ -122,70 +124,27 @@ export const CreatePostView: React.FC<CreatePostViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* ==================================================================== */}
-      {/* HEADER TRANG */}
-      {/* ==================================================================== */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={onBack}
-            className="w-8 h-8 rounded-lg bg-white border border-[#E2E8F0] hover:bg-slate-50 flex items-center justify-center text-slate-600 transition-colors shadow-2xs"
-            title="Quay lại danh sách bài viết"
-          >
-            <ArrowLeft className="w-4 h-4" />
-          </button>
-          <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
-              BÀI VIẾT &gt; TẠO BÀI VIẾT
-            </div>
-            <h1 className="text-xl font-bold text-[#0F172A] tracking-tight">
-              Tạo bài viết &amp; Studio đa kênh
-            </h1>
-          </div>
-        </div>
-
-        {/* 3 nút tác vụ góc phải */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onBack}
-            className="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
-          >
-            Hủy
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSave('draft')}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#0F172A] bg-white/90 border border-white/90 hover:bg-slate-50 transition-colors shadow-2xs"
-          >
-            Lưu nháp
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSave('ready')}
-            className="dex-cta px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"
-          >
-            <Check className="w-3.5 h-3.5" />
-            <span>Lưu bài viết</span>
-          </button>
-        </div>
-      </div>
+      <PageHeader title="Tạo bài viết" description="Soạn nội dung và xem trước bài viết theo từng kênh." actions={<>
+          <button type="button" onClick={() => handleSave('draft')} className="dex-page-secondary">Lưu nháp</button>
+          <button type="button" onClick={() => handleSave('ready')} className="dex-page-primary"><Check className="h-4 w-4" /> Lưu bài viết</button>
+        </>} />
 
       {/* ==================================================================== */}
       {/* BỐ CỤC CHIA ĐÔI: 7 CỘT TRÁI (STUDIO) : 5 CỘT PHẢI (LIVE PREVIEW) */}
       {/* ==================================================================== */}
+      <button type="button" onClick={onBack} className="dex-page-secondary"><ArrowLeft className="h-4 w-4" /> Quay lại bài viết</button>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* ================================================================== */}
         {/* CỘT TRÁI (7 CỘT) - AI CONTENT STUDIO */}
         {/* ================================================================== */}
-        <div className="lg:col-span-7 space-y-5">
+        <div className="post-editor min-w-0 space-y-5 lg:col-span-7">
           {/* KHỐI 1: TÊN BÀI VIẾT */}
-          <div className="bg-white/85 backdrop-blur-xl border border-white/90 rounded-[20px] p-4.5 shadow-[0_8px_30px_rgba(37,99,235,0.06)]">
-            <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-2">
+          <div className="dex-dashboard-glass p-4">
+            <label htmlFor="post-title" className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-900">
               Tên bài viết <span className="text-rose-500">*</span>
             </label>
             <input
+              id="post-title"
               type="text"
               value={postTitle}
               onChange={(e) => setPostTitle(e.target.value)}
@@ -195,9 +154,9 @@ export const CreatePostView: React.FC<CreatePostViewProps> = ({
           </div>
 
           {/* KHỐI 2: ĐIỀU KHIỂN GỌN (LOẠI BÀI | NỀN TẢNG | CẤU HÌNH AI) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
+          <div className="post-editor-settings grid grid-cols-1 items-stretch gap-3">
             {/* Loại bài viết */}
-            <div className="bg-white border border-[#E2E8F0] rounded-xl p-3.5 dex-card flex flex-col justify-between h-full">
+            <div className="dex-dashboard-glass flex min-w-0 flex-col justify-between p-3.5">
               <label className="block text-[11px] font-bold text-[#0F172A] uppercase tracking-wider mb-2">
                 Loại bài
               </label>
@@ -224,11 +183,11 @@ export const CreatePostView: React.FC<CreatePostViewProps> = ({
             </div>
 
             {/* Platform sẽ đăng */}
-            <div className="bg-white border border-[#E2E8F0] rounded-xl p-3.5 dex-card flex flex-col justify-between h-full">
-              <label className="block text-[11px] font-bold text-[#0F172A] uppercase tracking-wider mb-2">
-                Platform
-              </label>
-              <div className="flex items-center gap-1.5">
+            <div className="dex-dashboard-glass flex min-w-0 flex-col justify-between p-3.5">
+              <p id="post-platform-label" className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-900">
+                Nền tảng
+              </p>
+              <div role="group" aria-labelledby="post-platform-label" className="flex flex-wrap items-center gap-1.5">
                 {[
                   { id: 'facebook', label: 'Facebook' },
                   { id: 'instagram', label: 'Instagram' },
@@ -239,15 +198,16 @@ export const CreatePostView: React.FC<CreatePostViewProps> = ({
                     <button
                       key={p.id}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => togglePlatform(p.id)}
-                      className={`flex-1 py-1.5 px-1.5 rounded-lg border text-[11px] font-semibold flex items-center justify-center gap-1 transition-all ${
+                      className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border px-1.5 py-1.5 text-[11px] font-semibold transition-colors ${
                         isSelected
                           ? 'border-[#2563EB] bg-blue-50/70 text-[#2563EB] ring-1 ring-[#2563EB]/40'
                           : 'border-[#E2E8F0] bg-[#F8FAFC] text-slate-500 opacity-60 hover:opacity-100'
                       }`}
                     >
-                      <SocialBrandIcon name={p.id as any} size={13} className="shrink-0" />
-                      <span className="truncate">{p.label}</span>
+                      <SocialBrandIcon name={p.id} size={13} className="shrink-0" />
+                      <span>{p.label}</span>
                     </button>
                   );
                 })}
@@ -255,18 +215,11 @@ export const CreatePostView: React.FC<CreatePostViewProps> = ({
             </div>
 
             {/* Cấu hình AI */}
-            <div className="bg-white border border-[#E2E8F0] rounded-xl p-3.5 dex-card flex flex-col justify-between h-full">
+            <div className="dex-dashboard-glass flex min-w-0 flex-col justify-between p-3.5">
               <label className="block text-[11px] font-bold text-[#0F172A] uppercase tracking-wider mb-2">
                 Cấu hình AI
               </label>
-              <select
-                value={selectedAiConfig}
-                onChange={(e) => setSelectedAiConfig(e.target.value)}
-                className="w-full px-2.5 py-1.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
-              >
-                {!aiPresets.length && <option value="">Chưa có cấu hình AI</option>}
-                {aiPresets.map(preset => <option key={preset.id} value={preset.id}>{preset.model} • {preset.name}</option>)}
-              </select>
+              <GlassDropdown label="Cấu hình AI" value={selectedAiConfig} onChange={setSelectedAiConfig} options={aiPresets.map(preset => ({ value: preset.id, label: `${preset.model} • ${preset.name}` }))} />
             </div>
           </div>
 
@@ -297,7 +250,7 @@ export const CreatePostView: React.FC<CreatePostViewProps> = ({
           </div>
 
           {/* KHỐI 4: SOẠN THẢO VỚI TRỢ LÝ AI */}
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-4 dex-card space-y-3">
+          <div className="dex-dashboard-glass p-4 space-y-3">
             <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-2.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
               <div className="flex items-center gap-2 flex-1 min-w-0 pl-1">
                 <Sparkles className="w-4 h-4 text-[#2563EB] shrink-0" />
@@ -351,7 +304,7 @@ export const CreatePostView: React.FC<CreatePostViewProps> = ({
           </div>
 
           {/* KHỐI 5: QUẢN LÝ MEDIA ĐÍNH KÈM */}
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-4 dex-card space-y-3">
+          <div className="dex-dashboard-glass p-4 space-y-3">
             <div className="flex items-center justify-between">
               <label className="text-xs font-bold text-[#0F172A] uppercase tracking-wider">
                 Hình ảnh &amp; Video ({attachedFiles.length})
@@ -422,7 +375,7 @@ export const CreatePostView: React.FC<CreatePostViewProps> = ({
         {/* CỘT PHẢI (5 CỘT) - LIVE SOCIAL PREVIEW DÍNH CỐ ĐỊNH (STICKY TOP-6) */}
         {/* ================================================================== */}
         <div className="lg:col-span-5 sticky top-6">
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl dex-card overflow-hidden shadow-md">
+          <div className="dex-dashboard-glass overflow-hidden">
             {/* Thanh chọn giao diện xem trước (Facebook / Instagram / TikTok) */}
             <div className="bg-[#F8FAFC] border-b border-[#E2E8F0] p-3 flex items-center justify-between">
               <div className="flex items-center gap-1.5">

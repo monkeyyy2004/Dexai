@@ -1,5 +1,7 @@
+import { FilterToolbar, FilterSegments, GlassDropdown, FilterSearch } from '../common/FilterToolbar';
+import { PageHeader } from '../common/PageHeader';
 import React, { useState } from 'react';
-import { Search, Plus, ChevronRight } from 'lucide-react';
+import { Plus, ChevronRight } from 'lucide-react';
 import { SocialBrandBadge } from '../common/SocialBrandIcon';
 
 interface ProjectsListViewProps {
@@ -153,77 +155,21 @@ export const ProjectsListView: React.FC<ProjectsListViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* HEADER: DANH SÁCH DỰ ÁN */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-        <div>
-          <h1 className="text-xl font-semibold text-[#0F172A]">
-            Danh sách dự án Marketing
-          </h1>
-          <p className="mt-1 text-xs font-medium text-slate-800">
-            Quản trị toàn bộ các chiến dịch và không gian tiếp thị đa kênh của doanh nghiệp.
-          </p>
-        </div>
-
-        {/* Nút Tạo dự án mới */}
-        <button
-          type="button"
-          onClick={onOpenCreateProject}
-          className="dex-cta text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center justify-center gap-1.5 shrink-0"
-        >
-          <Plus className="w-3.5 h-3.5" />
-          <span>Tạo dự án mới</span>
-        </button>
-      </div>
+      <PageHeader title="Danh sách dự án" description="Tìm và quản lý các dự án marketing của bạn." actions={<>
+          <button type="button" onClick={onOpenCreateProject} className="dex-page-primary"><Plus className="h-4 w-4" /> Tạo dự án mới</button>
+        </>} />
 
       {/* THANH CÔNG CỤ TÌM KIẾM & BỘ LỌC */}
-      <div className="border border-[#E2E8F0] bg-white rounded-xl dex-card p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 ">
-        {/* Tab lọc trạng thái */}
-        <div className="flex items-center gap-1.5 p-1 bg-white rounded-xl dex-card border border-[#E2E8F0] ">
-          {[
-            { id: 'all', label: 'Tất cả (6)' },
-            { id: 'active', label: 'Đang hoạt động (4)' },
-            { id: 'paused', label: 'Tạm dừng (2)' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setFilterStatus(tab.id as any)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
-                filterStatus === tab.id
-                  ? 'dex-button-selected'
-                  : 'text-slate-600 hover:text-[#0F172A] hover:bg-slate-50'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Tìm kiếm & Lọc ngành hàng */}
-        <div className="flex items-center gap-2.5 flex-1 max-w-md">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm theo tên dự án, mã code hoặc mô tả..."
-              className="w-full pl-9 pr-3.5 py-2 text-xs bg-white border border-[#E2E8F0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563EB]  text-[#0F172A]"
-            />
-          </div>
-
-          <select
-            value={filterCategory}
-            onChange={(e) => setFilterCategory(e.target.value)}
-            className="px-3 py-2 text-xs bg-white border border-[#E2E8F0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563EB]  font-semibold text-[#0F172A] cursor-pointer"
-          >
-            <option value="all">Mọi ngành hàng</option>
-            <option value="Ô tô & Bất động sản">Ô tô & BĐS</option>
-            <option value="F&B & Bán lẻ">F&B & Bán lẻ</option>
-            <option value="Công nghệ & AI">Công nghệ & AI</option>
-          </select>
-        </div>
-      </div>
+      <FilterToolbar>
+        <FilterSearch value={searchQuery} onChange={setSearchQuery} placeholder="Tìm theo tên, mã hoặc mô tả dự án…" />
+        <FilterSegments label="Trạng thái dự án" value={filterStatus} onChange={setFilterStatus} options={[
+          { value: 'all', label: 'Tất cả' }, { value: 'active', label: 'Đang hoạt động' }, { value: 'paused', label: 'Tạm dừng' },
+        ]} />
+        <GlassDropdown label="Ngành hàng" value={filterCategory} onChange={setFilterCategory} options={[
+          { value: 'all', label: 'Mọi ngành hàng' }, { value: 'Ô tô & Bất động sản', label: 'Ô tô & BĐS' },
+          { value: 'F&B & Bán lẻ', label: 'F&B & Bán lẻ' }, { value: 'Công nghệ & AI', label: 'Công nghệ & AI' },
+        ]} />
+      </FilterToolbar>
 
       {/* LƯỚI THẺ DỰ ÁN 3 CỘT (CARD ELEVATION #F5F8FD) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -234,7 +180,7 @@ export const ProjectsListView: React.FC<ProjectsListViewProps> = ({
               onSelectProject(proj.name);
               if (showToast) showToast(`Mở Không gian làm việc: ${proj.name}`);
             }}
-            className="dex-glass-card group rounded-[22px] p-6 shadow-[0_8px_32px_rgba(37,99,235,0.08)] hover:shadow-[0_12px_36px_rgba(37,99,235,0.14)] hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+            className="dex-dashboard-glass group p-6 hover:shadow-[0_12px_36px_rgba(37,99,235,0.14)] hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between"
           >
             {/* Header thẻ */}
             <div>

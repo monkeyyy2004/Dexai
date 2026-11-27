@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { ChevronDown, ChevronRight, Coins, History, LogOut, Search, User } from 'lucide-react';
+import { ChevronDown, ChevronRight, Coins, History, LogOut, User } from 'lucide-react';
 import type { UserProfile } from '../../types';
 
 interface AppHeaderProps {
@@ -10,7 +10,6 @@ interface AppHeaderProps {
   onOpenProfile: () => void;
   onOpenUsageHistory: () => void;
   onLogout: () => void;
-  onSearchClick?: () => void;
 }
 
 export const AppHeader: React.FC<AppHeaderProps> = ({
@@ -21,7 +20,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   onOpenProfile,
   onOpenUsageHistory,
   onLogout,
-  onSearchClick,
 }) => {
   const [isAccountOpen, setIsAccountOpen] = useState(false);
   const accountRef = useRef<HTMLDivElement>(null);
@@ -67,22 +65,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           );
         })}
       </nav>
-
-      {/* 2. Giữa: Thanh tìm kiếm dạng viên thuốc */}
-      <div className="hidden min-w-10 flex-1 justify-center md:flex">
-        <button
-          type="button"
-          onClick={onSearchClick}
-          aria-label="Tìm kiếm chiến dịch, bài viết"
-          className="group flex h-10 w-80 max-w-full items-center gap-2 rounded-full border border-white/90 bg-white/90 px-4 text-[13px] text-[#64748B] shadow-2xs backdrop-blur-sm transition-all hover:border-blue-300 hover:bg-white xl:w-96"
-        >
-          <Search className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-colors group-hover:text-[#2563EB]" />
-          <span className="min-w-0 flex-1 truncate text-left font-normal">Tìm kiếm chiến dịch, bài viết...</span>
-          <kbd className="hidden h-4.5 items-center rounded-full border border-slate-200/80 bg-slate-50 px-1.5 font-mono text-[10px] font-medium text-slate-400 lg:inline-flex">
-            ⌘K
-          </kbd>
-        </button>
-      </div>
 
       <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         <div className="flex min-w-0 items-center gap-1.5 rounded-full border border-white/90 bg-white/85 p-1 pl-2 shadow-2xs backdrop-blur-md sm:gap-2.5 sm:pl-3 md:py-1.5 md:pl-3.5 md:pr-1.5">

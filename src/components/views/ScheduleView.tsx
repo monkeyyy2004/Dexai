@@ -1,3 +1,5 @@
+import { FilterToolbar, FilterSegments, GlassDropdown } from '../common/FilterToolbar';
+import { PageHeader } from '../common/PageHeader';
 import React, { useState } from 'react';
 import {
   ChevronLeft,
@@ -6,8 +8,6 @@ import {
   Plus,
   RefreshCw,
   CheckCircle2,
-  ListOrdered,
-  CalendarDays,
   XCircle,
   RotateCw,
 } from 'lucide-react';
@@ -191,87 +191,27 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({ onOpenCreatePost, sh
 
   return (
     <div className="space-y-6">
-      {/* ==================================================================== */}
-      {/* 1. HEADER TRANG: Breadcrumb + Tiêu đề + Nút chính + Lên lịch bài viết */}
-      {/* ==================================================================== */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
-        <div>
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB] mb-1">
-            LÊN LỊCH ĐĂNG BÀI
-          </div>
-          <h1 className="text-xl font-semibold text-[#0F172A]">Lên lịch &amp; Đăng bài</h1>
-          <p className="text-xs text-slate-500 mt-0.5 font-medium">
-            Quản lý hàng đợi và lịch tự động xuất bản nội dung lên các kênh mạng xã hội.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            if (onOpenCreatePost) onOpenCreatePost();
-            else if (showToast) showToast('Mở trình tạo và lên lịch bài viết mới');
-          }}
-          className="dex-cta text-xs font-semibold px-4 py-2.5 rounded-lg flex items-center gap-1.5 shrink-0"
-        >
-          <Plus className="w-4 h-4 stroke-[2.5]" />
-          <span>Lên lịch bài viết</span>
-        </button>
-      </div>
+      <PageHeader title="Lên lịch đăng bài" description="Quản lý lịch xuất bản và hàng đợi trên các kênh." actions={<>
+          <button type="button" onClick={onOpenCreatePost ?? (() => showToast?.('Mở trình tạo và lên lịch bài viết mới'))} className="dex-page-primary"><Plus className="h-4 w-4" /> Lên lịch bài viết</button>
+        </>} />
 
       {/* ==================================================================== */}
       {/* 2. THANH ĐIỀU HƯỚNG LỊCH: Bộ lọc nền tảng + Tab Calendar / Queue */}
       {/* ==================================================================== */}
-      <div className="bg-white border border-[#E2E8F0] rounded-xl p-3.5 dex-card flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        {/* Bộ lọc Tất cả nền tảng */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-slate-500">Nền tảng:</span>
-          <select
-            value={selectedPlatform}
-            onChange={(e) => setSelectedPlatform(e.target.value)}
-            className="px-3 py-1.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-xs text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
-          >
-            <option value="all">Tất cả nền tảng</option>
-            <option value="facebook">Facebook</option>
-            <option value="instagram">Instagram</option>
-            <option value="tiktok">TikTok</option>
-            <option value="zalo">Zalo OA</option>
-          </select>
-        </div>
-
-        {/* Tab chuyển chế độ xem: Lịch đăng bài (Calendar) / Hàng đợi (Queue) */}
-        <div className="flex items-center gap-1 bg-[#F8FAFC] border border-[#E2E8F0] p-1 rounded-lg">
-          <button
-            type="button"
-            onClick={() => setViewTab('calendar')}
-            className={`px-3 py-1 rounded text-xs font-medium transition-all flex items-center gap-1.5 ${
-              viewTab === 'calendar'
-                ? 'bg-white text-[#2563EB] shadow-2xs font-semibold'
-                : 'text-slate-600 hover:text-[#0F172A]'
-            }`}
-          >
-            <CalendarDays className="w-3.5 h-3.5" />
-            <span>Lịch đăng bài (Calendar)</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setViewTab('queue')}
-            className={`px-3 py-1 rounded text-xs font-medium transition-all flex items-center gap-1.5 ${
-              viewTab === 'queue'
-                ? 'bg-white text-[#2563EB] shadow-2xs font-semibold'
-                : 'text-slate-600 hover:text-[#0F172A]'
-            }`}
-          >
-            <ListOrdered className="w-3.5 h-3.5" />
-            <span>Hàng đợi đăng bài (Queue)</span>
-          </button>
-        </div>
-      </div>
+      <FilterToolbar>
+        <GlassDropdown label="Nền tảng" value={selectedPlatform} onChange={setSelectedPlatform} options={[
+          { value: 'all', label: 'Tất cả nền tảng' }, { value: 'facebook', label: 'Facebook' },
+          { value: 'instagram', label: 'Instagram' }, { value: 'tiktok', label: 'TikTok' }, { value: 'zalo', label: 'Zalo OA' },
+        ]} />
+        <FilterSegments label="Chế độ xem lịch" value={viewTab} onChange={setViewTab} options={[
+          { value: 'calendar', label: 'Lịch đăng bài' }, { value: 'queue', label: 'Hàng đợi' },
+        ]} />
+      </FilterToolbar>
 
       {/* ==================================================================== */}
       {/* 3. THANH CHỌN TUẦN & CHÚ THÍCH MÀU TRẠNG THÁI */}
       {/* ==================================================================== */}
-      <div className="bg-white border border-[#E2E8F0] rounded-xl p-3.5 dex-card flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+      <div className="dex-dashboard-glass p-3.5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
         {/* Điều hướng tuần */}
         <div className="flex items-center gap-2">
           <button
@@ -357,7 +297,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({ onOpenCreatePost, sh
             return (
               <div
                 key={day.date}
-                className={`bg-white/85 backdrop-blur-xl rounded-[20px] border p-3 flex flex-col justify-between min-h-[380px] transition-all shadow-[0_8px_30px_rgba(37,99,235,0.04)] ${
+                className={`dex-dashboard-glass p-3 flex flex-col justify-between min-h-[380px] transition-all ${
                   day.isToday
                     ? 'border-[#2563EB] ring-2 ring-[#2563EB]/25 shadow-xs'
                     : 'border-white/90 hover:border-blue-200/80'
@@ -449,7 +389,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({ onOpenCreatePost, sh
         </div>
       ) : (
         /* HÀNG ĐỢI ĐĂNG BÀI (QUEUE VIEW) */
-        <div className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden dex-card">
+        <div className="dex-dashboard-glass overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>

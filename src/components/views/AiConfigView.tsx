@@ -1,3 +1,5 @@
+import { GlassDropdown } from '../common/FilterToolbar';
+import { PageHeader } from '../common/PageHeader';
 import { useState } from 'react';
 import { Check, Plus } from 'lucide-react';
 import { Modal } from '../common/Modal';
@@ -57,37 +59,16 @@ export function AiConfigView({ projectName, showToast }: AiConfigViewProps) {
 
   return (
     <div className="space-y-6">
-      <header className="border-b border-slate-200 pb-4">
-        <h1 className="text-xl font-semibold text-slate-900">Cấu hình AI</h1>
-        <p className="mt-1 text-xs text-slate-600">Quản lý mô hình, giọng văn và hướng dẫn tạo nội dung cho {projectName}.</p>
-      </header>
+      <PageHeader title="Cấu hình AI" description={ `Quản lý mô hình, giọng văn và hướng dẫn viết cho ${projectName}.` } actions={<>
+          <button type="button" onClick={() => openEditor()} className="dex-page-primary"><Plus className="h-4 w-4" /> Thêm cấu hình AI</button>
+        </>} />
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-sm font-semibold text-[#0F172A]">
-              Danh sách bộ cấu hình AI của dự án
-            </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Mỗi bộ cấu hình định nghĩa phong cách xưng hô, giọng điệu và mô hình ngôn ngữ lớn (LLM) cho bài viết.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => openEditor()}
-            className="dex-cta text-xs font-semibold px-4 py-2 rounded-lg flex items-center gap-1.5"
-          >
-            <Plus className="w-4 h-4 stroke-[2.5]" />
-            <span>Thêm cấu hình AI</span>
-          </button>
-        </div>
-
         {/* Lưới danh sách cấu hình AI */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {aiPresets.map((preset) => (
             <div
               key={preset.id}
-              className="bg-white border border-[#E2E8F0] rounded-xl p-5 dex-card flex flex-col justify-between space-y-3 relative hover:border-[#2563EB] transition-colors"
+              className="dex-dashboard-glass p-5 flex flex-col justify-between space-y-3 relative hover:border-[#2563EB] transition-colors"
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
@@ -142,16 +123,8 @@ export function AiConfigView({ projectName, showToast }: AiConfigViewProps) {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-[#0F172A] mb-1.5">Model AI</label>
-              <select
-                value={newAiModel}
-                onChange={(e) => setNewAiModel(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white text-[#0F172A] font-medium"
-              >
-                <option value="GPT-4o">GPT-4o</option>
-                <option value="Gemini 2.5 Pro">Gemini 2.5 Pro</option>
-                <option value="Claude 3.5 Sonnet">Claude 3.5 Sonnet</option>
-              </select>
+              <p className="mb-1.5 font-semibold text-slate-900">Mô hình AI</p>
+              <GlassDropdown label="Mô hình AI" value={newAiModel} onChange={setNewAiModel} options={[{"value":"GPT-4o","label":"GPT-4o"},{"value":"Gemini 2.5 Pro","label":"Gemini 2.5 Pro"},{"value":"Claude 3.5 Sonnet","label":"Claude 3.5 Sonnet"}]} />
             </div>
 
             <div>

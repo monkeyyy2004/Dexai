@@ -1,3 +1,5 @@
+import { FilterToolbar, FilterSegments } from '../common/FilterToolbar';
+import { PageHeader } from '../common/PageHeader';
 import React, { useState } from 'react';
 import {
   Coins,
@@ -30,27 +32,9 @@ export const UsageHistoryView: React.FC<UsageHistoryViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* HEADER: LỊCH SỬ SỬ DỤNG */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-        <div>
-          <h1 className="text-xl font-semibold text-[#0F172A]">
-            Lịch sử sử dụng & Quản lý Tokens
-          </h1>
-          <p className="text-xs text-slate-500 mt-1 font-medium">
-            Theo dõi chi tiết số lần gọi mô hình AI và lịch sử nạp/trừ Tokens của toàn bộ tài khoản.
-          </p>
-        </div>
-
-        {/* Nút nạp Tokens (#2563EB) */}
-        <button
-          type="button"
-          onClick={onOpenRechargeModal}
-          className="dex-cta text-xs font-semibold px-5 py-2.5 rounded-lg flex items-center justify-center gap-2 shrink-0"
-        >
-          <Coins className="w-4 h-4" />
-          <span>Nạp thêm Tokens</span>
-        </button>
-      </div>
+      <PageHeader title="Lịch sử sử dụng" description="Theo dõi giao dịch nạp và tiêu hao Token." actions={<>
+          <button type="button" onClick={onOpenRechargeModal} className="dex-page-primary"><Coins className="h-4 w-4" /> Nạp thêm Tokens</button>
+        </>} />
 
       {/* THẺ TỔNG HỢP SỐ DƯ & TIÊU HAO (NỀN #F5F8FD) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -132,30 +116,10 @@ export const UsageHistoryView: React.FC<UsageHistoryViewProps> = ({
         </div>
       </div>
 
-      {/* BẢNG LỊCH SỬ CHI TIẾT (NỀN #F5F8FD) */}
-      <div className="border border-[#E2E8F0] bg-white rounded-xl dex-card p-6 space-y-4 ">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 p-1 bg-white rounded-xl dex-card border border-[#E2E8F0] ">
-            {[
-              { id: 'all', label: 'Tất cả giao dịch' },
-              { id: 'cost', label: 'Tiêu hao AI' },
-              { id: 'recharge', label: 'Nạp Tokens' },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setFilterType(tab.id as any)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
-                  filterType === tab.id
-                    ? 'dex-button-selected'
-                    : 'text-slate-600 hover:text-[#0F172A] hover:bg-slate-50'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
+      <FilterToolbar>
+        <FilterSegments label="Loại giao dịch" value={filterType} onChange={setFilterType} options={[
+          { value: 'all', label: 'Tất cả giao dịch' }, { value: 'cost', label: 'Tiêu hao AI' }, { value: 'recharge', label: 'Nạp Tokens' },
+        ]} />
           <button
             type="button"
             onClick={() => {
@@ -166,14 +130,15 @@ export const UsageHistoryView: React.FC<UsageHistoryViewProps> = ({
             <Download className="w-3.5 h-3.5" />
             <span>Xuất sao kê CSV</span>
           </button>
-        </div>
+      </FilterToolbar>
 
+      <div className="dex-dashboard-glass p-4 sm:p-6">
         {/* Danh sách giao dịch */}
         <div className="space-y-2.5">
           {filtered.map((item) => (
             <div
               key={item.id}
-              className="p-4 bg-white rounded-xl dex-card border border-[#E2E8F0]  hover: transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="dex-dashboard-glass p-4 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="flex items-start sm:items-center gap-3 min-w-0">
                 <div

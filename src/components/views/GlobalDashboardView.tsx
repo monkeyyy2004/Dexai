@@ -1,3 +1,4 @@
+import { PageHeader } from '../common/PageHeader';
 import { useState } from 'react';
 import {
   ArrowDownLeft, ArrowLeft, ArrowRight, ArrowUpRight, CalendarClock,
@@ -111,10 +112,7 @@ export function GlobalDashboardView({ onOpenProjectSchedule, onOpenUsageHistory 
   if (showSchedule) {
     return (
       <div className="space-y-4 font-sans">
-        <header className="flex flex-wrap items-center justify-between gap-3">
-          <div><h1 className="text-2xl font-bold text-slate-900">Lịch xuất bản</h1><p className="mt-1 text-sm text-slate-700">Tất cả dự án · {schedule.length} bài đang chờ đăng</p></div>
-          <button type="button" onClick={() => switchSchedule(false)} className={`inline-flex items-center gap-2 rounded-2xl border border-white bg-white/80 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-white ${focusStyle}`}><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Quay lại Tổng quan</button>
-        </header>
+        <PageHeader title="Lịch xuất bản" description={`Tất cả dự án · ${schedule.length} bài đang chờ đăng`} actions={<button type="button" onClick={() => switchSchedule(false)} className="dex-page-secondary"><ArrowLeft className="h-4 w-4" /> Quay lại Tổng quan</button>} />
         <section aria-label="Toàn bộ lịch xuất bản" className="dex-dashboard-glass p-4 sm:p-6"><ActivityRows items={schedule} onOpenProjectSchedule={onOpenProjectSchedule} /></section>
       </div>
     );
@@ -122,10 +120,7 @@ export function GlobalDashboardView({ onOpenProjectSchedule, onOpenUsageHistory 
 
   return (
     <div className="space-y-4 font-sans sm:space-y-5">
-      <header>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Tổng quan</h1>
-        <p className="mt-1 text-sm text-slate-700">Theo dõi hoạt động và nội dung trên các dự án của bạn.</p>
-      </header>
+      <PageHeader title="Tổng quan" description="Theo dõi hoạt động và nội dung trên các dự án của bạn." />
 
       <dl aria-label="Chỉ số tổng quan" className="dex-dashboard-glass grid grid-cols-2 px-2 py-1.5 lg:grid-cols-4 lg:divide-x lg:divide-slate-200/60 sm:px-3">
         {metrics.map(({ label, total, note, channelCounts }, index) => (

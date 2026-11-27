@@ -41,6 +41,26 @@
   border-image: linear-gradient(to right, var(--dex-workspace-edge) 32px, rgb(255 255 255 / 80%) 140px) 1;
 }
 
+.post-editor {
+  container-type: inline-size;
+}
+
+@container (min-width: 30rem) and (max-width: 39.999rem) {
+  .post-editor-settings {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  .post-editor-settings > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (min-width: 40rem) {
+  .post-editor-settings {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+
 @layer base {
   body {
     background-color: #F3F7FF;
@@ -141,7 +161,25 @@
   }
 
   .dex-dashboard-glass {
-    @apply rounded-[28px] border border-white bg-white/80 shadow-sm backdrop-blur-xl;
+    @apply rounded-[28px] border border-white bg-white/[0.85] shadow-[0_12px_36px_-12px_rgba(37,99,235,0.08)] backdrop-blur-xl;
+  }
+
+  .dex-page-primary,
+  .dex-page-secondary,
+  .dex-page-danger {
+    @apply inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700;
+  }
+
+  .dex-page-primary {
+    @apply bg-gradient-to-r from-[#2979FF] to-[#5B57D9] text-white shadow-md shadow-blue-600/20 hover:brightness-95;
+  }
+
+  .dex-page-secondary {
+    @apply border border-white bg-white/[0.85] text-slate-700 hover:bg-white;
+  }
+
+  .dex-page-danger {
+    @apply border border-rose-200 bg-white/[0.85] text-rose-700 hover:bg-rose-50;
   }
 
   .dex-progress {

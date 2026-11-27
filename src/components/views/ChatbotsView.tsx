@@ -1,3 +1,5 @@
+import { FilterToolbar, FilterSegments, FilterSearch } from '../common/FilterToolbar';
+import { PageHeader } from '../common/PageHeader';
 import { buildEmbedCode } from '../../lib/chatbotPreview';
 import { readLocalData, writeLocalData } from '../../lib/localData';
 import React, { useState } from 'react';
@@ -8,7 +10,6 @@ import {
   ExternalLink,
   Copy,
   Check,
-  Search,
   Plus,
   Zap,
   Settings2,
@@ -28,8 +29,6 @@ export const ChatbotsView: React.FC<ChatbotsViewProps> = ({ showToast }) => {
   // Màn hình tạo mới Chatbot 2 bước
   const [isCreateScreen, setIsCreateScreen] = useState<boolean>(false);
 
-  // Trạng thái gạt xem thử: Có dữ liệu (true) hoặc Chưa có chatbot (false)
-  const [hasData, setHasData] = useState<boolean>(true);
 
   // Bộ lọc & Tìm kiếm
   const [searchQuery, setSearchQuery] = useState('');
@@ -179,7 +178,7 @@ export const ChatbotsView: React.FC<ChatbotsViewProps> = ({ showToast }) => {
         onBack={() => setIsCreateScreen(false)}
         onSaveSuccess={(newBot) => {
           if (!saveChatbots([newBot, ...chatbots])) return;
-          setHasData(true);
+
           setIsCreateScreen(false);
           if (showToast) {
             showToast(`Tạo thành công chatbot "${newBot.name}" trên trình duyệt!`);
@@ -192,66 +191,9 @@ export const ChatbotsView: React.FC<ChatbotsViewProps> = ({ showToast }) => {
 
   return (
     <div className="space-y-6">
-      {/* ==================================================================== */}
-      {/* 1. HEADER TRANG */}
-      {/* ==================================================================== */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#E2E8F0]">
-        <div>
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB] mb-1">
-            AI CHATBOTS
-          </div>
-          <h1 className="text-xl font-semibold text-[#0F172A]">
-            Quản lý AI Chatbots
-          </h1>
-          <p className="text-xs text-slate-500 font-medium mt-1">
-            Tạo và quản lý chatbot tư vấn khách hàng trên website của bạn.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          {/* Nút gạt nhỏ xem thử 2 trạng thái ("Đã có dữ liệu" / "Chưa có chatbot") */}
-          <div className="bg-slate-100 p-1 rounded-full border border-[#E2E8F0] flex items-center ">
-            <button
-              type="button"
-              onClick={() => {
-                setHasData(true);
-                if (showToast) showToast('Đang xem trạng thái: Đã có dữ liệu (3 chatbot)');
-              }}
-              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
-                hasData
-                  ? 'bg-white text-[#2563EB] '
-                  : 'text-slate-500 hover:text-[#0F172A]'
-              }`}
-            >
-              Đã có dữ liệu ({chatbots.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setHasData(false);
-                if (showToast) showToast('Đang xem trạng thái: Chưa có chatbot (Empty State)');
-              }}
-              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
-                !hasData
-                  ? 'bg-white text-[#2563EB] '
-                  : 'text-slate-500 hover:text-[#0F172A]'
-              }`}
-            >
-              Chưa có chatbot
-            </button>
-          </div>
-
-          {/* Nút chính "+ Tạo Chatbot mới" (1 dấu cộng duy nhất) */}
-          <button
-            type="button"
-            onClick={() => setIsCreateScreen(true)}
-            className="dex-cta text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 shrink-0"
-          >
-            <Plus className="w-4 h-4 stroke-[2.5]" />
-            <span>Tạo Chatbot mới</span>
-          </button>
-        </div>
-      </div>
+      <PageHeader title="AI Chatbots" description="Tạo và quản lý chatbot tư vấn trên website." actions={<>
+          <button type="button" onClick={() => setIsCreateScreen(true)} className="dex-page-primary"><Plus className="h-4 w-4" /> Tạo chatbot mới</button>
+        </>} />
 
       {/* ==================================================================== */}
       {/* 2. HÀNG 1 - 3 THẺ KPI CHỈ SỐ KÍNH MỜ (FROSTED GLASS ROUNDED-[20PX]) */}
@@ -264,11 +206,11 @@ export const ChatbotsView: React.FC<ChatbotsViewProps> = ({ showToast }) => {
               Tổng số Chatbot
             </span>
             <div className="text-3xl font-bold text-[#0F172A] mt-1 tabular-nums">
-              {hasData ? chatbots.length : 0}
+              {chatbots.length}
             </div>
             <div className="flex items-center gap-1.5 mt-2 text-xs font-semibold text-emerald-700">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Đang hoạt động: {hasData ? activeBotsCount : 0}</span>
+              <span>Đang hoạt động: {activeBotsCount}</span>
             </div>
           </div>
           <div className="w-12 h-12 rounded-2xl bg-blue-50/80 border border-blue-100 flex items-center justify-center text-[#2563EB] shadow-2xs">
@@ -293,10 +235,10 @@ export const ChatbotsView: React.FC<ChatbotsViewProps> = ({ showToast }) => {
               </button>
             </div>
             <div className="text-3xl font-bold text-[#0F172A] mt-1 tabular-nums">
-              {hasData ? `${totalTokens.toLocaleString('vi-VN')} tokens` : '0 tokens'}
+              {`${totalTokens.toLocaleString('vi-VN')} tokens`}
             </div>
             <span className="text-xs text-slate-500 font-medium block mt-2 tabular-nums">
-              {hasData ? `${totalMessages.toLocaleString('vi-VN')} tin nhắn đã trả lời` : '0 tin nhắn'}
+              {`${totalMessages.toLocaleString('vi-VN')} tin nhắn đã trả lời`}
             </span>
           </div>
           <div className="w-12 h-12 rounded-2xl bg-purple-50/80 border border-purple-100 flex items-center justify-center text-purple-600 shadow-2xs">
@@ -311,7 +253,7 @@ export const ChatbotsView: React.FC<ChatbotsViewProps> = ({ showToast }) => {
               Website Embed Widgets
             </span>
             <div className="text-3xl font-bold text-[#0F172A] mt-1 tabular-nums">
-              {hasData ? activeBotsCount : 0}
+              {activeBotsCount}
             </div>
             <div className="flex items-center gap-1 mt-2 text-xs font-semibold text-[#2563EB]">
               <Sparkles className="w-3.5 h-3.5" />
@@ -327,50 +269,19 @@ export const ChatbotsView: React.FC<ChatbotsViewProps> = ({ showToast }) => {
       {/* ==================================================================== */}
       {/* 3. HÀNG 2 - THANH TÌM KIẾM & BỘ LỌC */}
       {/* ==================================================================== */}
-      <div className="border border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-3.5 rounded-xl dex-card">
-        {/* Ô input tìm kiếm */}
-        <div className="relative w-full sm:max-w-md">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Tìm kiếm chatbot theo tên hoặc vai trò..."
-            className="w-full pl-9 pr-4 py-2 text-xs bg-white border border-[#E2E8F0] rounded-full focus:outline-none focus:ring-2 focus:ring-[#2563EB]  font-medium text-[#0F172A] placeholder:text-slate-400"
-          />
-        </div>
-
-        {/* Bộ lọc trạng thái */}
-        <div className="flex items-center gap-1.5 w-full sm:w-auto justify-end">
-          {(
-            [
-              { id: 'all', label: 'Tất cả' },
-              { id: 'active', label: 'Đang hoạt động' },
-              { id: 'paused', label: 'Tạm dừng' },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setFilterStatus(tab.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                filterStatus === tab.id
-                  ? 'dex-button-selected'
-                  : 'bg-white border border-[#E2E8F0] text-slate-600 hover:text-[#0F172A] hover:bg-slate-50'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      </div>
+      <FilterToolbar>
+        <FilterSearch value={searchQuery} onChange={setSearchQuery} placeholder="Tìm theo tên, vai trò hoặc website…" />
+        <FilterSegments label="Trạng thái chatbot" value={filterStatus} onChange={setFilterStatus} options={[
+          { value: 'all', label: 'Tất cả' }, { value: 'active', label: 'Đang hoạt động' }, { value: 'paused', label: 'Tạm dừng' },
+        ]} />
+      </FilterToolbar>
 
       {/* ==================================================================== */}
       {/* 4. HÀNG 3 - DANH SÁCH CHATBOT & KHUNG TEST / MÃ NHÚNG */}
       {/* ==================================================================== */}
-      {!hasData ? (
+      {chatbots.length === 0 ? (
         /* TRẠNG THÁI "CHƯA CÓ CHATBOT" (EMPTY STATE) */
-        <div className="border border-[#E2E8F0]  bg-white rounded-xl p-12 text-center flex flex-col items-center justify-center max-w-2xl mx-auto my-4 transition-all">
+        <div className="dex-dashboard-glass p-12 text-center flex flex-col items-center justify-center max-w-2xl mx-auto my-4 transition-all">
           <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center text-[#2563EB] mb-4 ">
             <Bot className="w-8 h-8 stroke-[1.8]" />
           </div>
@@ -463,7 +374,7 @@ export const ChatbotsView: React.FC<ChatbotsViewProps> = ({ showToast }) => {
 
                   {/* Thống kê Token & Tin nhắn */}
                   <div className="grid grid-cols-2 gap-2.5 pt-1 text-center">
-                    <div className="p-3 rounded-xl dex-card bg-white border border-[#E2E8F0] ">
+                    <div className="dex-dashboard-glass p-3">
                       <span className="text-[10px] font-semibold text-slate-400 block uppercase">
                         Tin nhắn
                       </span>
@@ -471,7 +382,7 @@ export const ChatbotsView: React.FC<ChatbotsViewProps> = ({ showToast }) => {
                         {bot.messageCount.toLocaleString('vi-VN')}
                       </span>
                     </div>
-                    <div className="p-3 rounded-xl dex-card bg-white border border-[#E2E8F0] ">
+                    <div className="dex-dashboard-glass p-3">
                       <span className="text-[10px] font-semibold text-slate-400 block uppercase">
                         Tokens dùng
                       </span>
@@ -482,7 +393,7 @@ export const ChatbotsView: React.FC<ChatbotsViewProps> = ({ showToast }) => {
                   </div>
 
                   {/* Lời chào xem trước */}
-                  <div className="p-3 bg-white border border-[#E2E8F0]  rounded-xl dex-card text-xs text-slate-600 line-clamp-2 italic leading-relaxed">
+                  <div className="dex-dashboard-glass p-3 text-xs text-slate-600 line-clamp-2 italic leading-relaxed">
                     "{bot.welcomeMessage}"
                   </div>
                 </div>
@@ -553,7 +464,7 @@ export const ChatbotsView: React.FC<ChatbotsViewProps> = ({ showToast }) => {
             </div>
 
             {/* Hướng dẫn cài đặt 2 bước */}
-            <div className="bg-white border border-[#E2E8F0] rounded-xl dex-card p-4 space-y-2.5">
+            <div className="dex-dashboard-glass p-4 space-y-2.5">
               <div className="text-xs font-semibold text-[#0F172A]">
                 Hướng dẫn cài đặt nhanh (2 bước):
               </div>
@@ -628,7 +539,7 @@ export const ChatbotsView: React.FC<ChatbotsViewProps> = ({ showToast }) => {
           </div>
 
           {/* Biểu đồ cột 7 ngày */}
-          <div className="p-4 bg-white border border-[#E2E8F0] rounded-xl dex-card">
+          <div className="dex-dashboard-glass p-4">
             <div className="text-[11px] font-semibold text-slate-500 mb-3 flex items-center justify-between">
               <span>Lượng Tokens tiêu thụ hàng ngày (Tuần 48)</span>
               <span className="text-[#2563EB] font-semibold">Đỉnh điểm: Thứ 7 (2.850 tokens)</span>

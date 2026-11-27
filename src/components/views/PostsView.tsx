@@ -1,6 +1,7 @@
+import { FilterToolbar, FilterSegments, GlassDropdown, FilterSearch } from '../common/FilterToolbar';
+import { PageHeader } from '../common/PageHeader';
 import React, { useState } from 'react';
 import {
-  Search,
   Plus,
   Trash2,
   FileText,
@@ -36,14 +37,12 @@ export const PostsView: React.FC<PostsViewProps> = ({ projectName, showToast }) 
   const [isCreatingPost, setIsCreatingPost] = useState(false);
 
   // Xem thử trạng thái trống
-  const [hasData, setHasData] = useState<boolean>(true);
 
   // Bộ lọc đa điều kiện
   const [filterStatus, setFilterStatus] = useState<'all' | 'draft' | 'ready'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedType, setSelectedType] = useState<string>('all');
   const [selectedPlatform, setSelectedPlatform] = useState<string>('all');
-  const [sortBy, setSortBy] = useState<string>('updated');
 
   // Danh sách bài viết mẫu
   const [posts, setPosts] = useState<PostItem[]>([
@@ -111,6 +110,21 @@ export const PostsView: React.FC<PostsViewProps> = ({ projectName, showToast }) 
       tokensCost: 320,
       image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=400&q=80',
     },
+    ...([
+      { title: 'Checklist chuẩn bị trước buổi lái thử VF 7', excerpt: 'Gợi ý những tính năng và tình huống nên trải nghiệm trong buổi lái thử.', channel: 'facebook', channelName: 'Facebook', type: 'post', status: 'ready', scheduledTime: 'Ngày mai - 18:30' },
+      { title: 'Một vòng quanh Grand Park cùng VF 7', excerpt: 'Kịch bản video ngắn ghi lại hành trình từ khu dân cư đến công viên.', channel: 'tiktok', channelName: 'TikTok', type: 'reel', status: 'draft', scheduledTime: 'Bản nháp' },
+      { title: 'Hỏi đáp nhanh về sạc xe điện tại nhà', excerpt: 'Giải đáp các câu hỏi thường gặp về vị trí sạc và cách lên kế hoạch sạc.', channel: 'instagram', channelName: 'Instagram', type: 'story', status: 'ready', scheduledTime: 'Ngày mai - 20:00' },
+      { title: 'Gợi ý chăm sóc xe điện trước chuyến đi cuối tuần', excerpt: 'Các bước kiểm tra lốp, pin và thiết bị cần mang theo.', channel: 'facebook', channelName: 'Facebook', type: 'post', status: 'draft', scheduledTime: 'Bản nháp' },
+      { title: 'Khám phá khoang nội thất VF 7 trong 30 giây', excerpt: 'Kịch bản quay cận cảnh màn hình, ghế ngồi và khu vực để đồ.', channel: 'tiktok', channelName: 'TikTok', type: 'reel', status: 'ready', scheduledTime: 'Ngày mai - 21:00' },
+      { title: 'Bình chọn màu xe yêu thích cùng cộng đồng Grand Park', excerpt: 'Chuỗi story giới thiệu các lựa chọn màu và mời người xem bình chọn.', channel: 'instagram', channelName: 'Instagram', type: 'story', status: 'draft', scheduledTime: 'Bản nháp' },
+    ] satisfies Pick<PostItem, 'title' | 'excerpt' | 'channel' | 'channelName' | 'type' | 'status' | 'scheduledTime'>[]).map((post, index): PostItem => ({
+      ...post,
+      id: `p-${index + 5}`,
+      code: `DEX-${String(index + 5).padStart(2, '0')}`,
+      views: 0,
+      engagement: '0%',
+      tokensCost: 0,
+    })),
   ]);
 
   // Xóa bài viết
@@ -121,7 +135,6 @@ export const PostsView: React.FC<PostsViewProps> = ({ projectName, showToast }) 
 
   // Lọc danh sách bài viết
   const filteredPosts = posts.filter((post) => {
-    if (!hasData) return false;
 
     // Lọc theo trạng thái
     if (filterStatus !== 'all' && post.status !== filterStatus) return false;
@@ -157,7 +170,7 @@ export const PostsView: React.FC<PostsViewProps> = ({ projectName, showToast }) 
         onBack={() => setIsCreatingPost(false)}
         onSaveSuccess={(newPost) => {
           setPosts([newPost, ...posts]);
-          setHasData(true);
+
           setIsCreatingPost(false);
           if (showToast) showToast(`Đã tạo thành công bài viết: "${newPost.title}"!`);
         }}
@@ -168,151 +181,36 @@ export const PostsView: React.FC<PostsViewProps> = ({ projectName, showToast }) 
 
   return (
     <div className="space-y-6">
-      {/* ==================================================================== */}
-      {/* 1. HEADER TRANG: Breadcrumb + Tiêu đề + Nút + Tạo bài viết */}
-      {/* ==================================================================== */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
-        <div>
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB] mb-1">
-            BÀI VIẾT
-          </div>
-          <h1 className="text-xl font-semibold text-[#0F172A]">Quản lý bài viết</h1>
-          <p className="text-xs text-slate-500 mt-0.5 font-medium">
-            Soạn thảo, quản lý và lưu trữ bài viết chuẩn bị cho việc lên lịch xuất bản.
-          </p>
-        </div>
-
-        {/* Nút chính "+ Tạo bài viết" (#2563EB) & Nút gạt xem thử */}
-        <div className="flex items-center gap-3">
-          {/* Nút gạt xem thử trạng thái */}
-          <div className="bg-slate-100 p-1 rounded-full border border-[#E2E8F0] flex items-center">
-            <button
-              type="button"
-              onClick={() => {
-                setHasData(true);
-                if (showToast) showToast('Đang xem: Đã có dữ liệu bài viết');
-              }}
-              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
-                hasData ? 'bg-white text-[#2563EB] shadow-2xs' : 'text-slate-500 hover:text-[#0F172A]'
-              }`}
-            >
-              Có dữ liệu
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setHasData(false);
-                if (showToast) showToast('Đang xem: Chưa có bài viết (Trạng thái trống)');
-              }}
-              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
-                !hasData ? 'bg-white text-[#2563EB] shadow-2xs' : 'text-slate-500 hover:text-[#0F172A]'
-              }`}
-            >
-              Trạng thái trống
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setIsCreatingPost(true)}
-            className="dex-cta text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-1.5 shrink-0"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>Tạo bài viết</span>
-          </button>
-        </div>
-      </div>
+      <PageHeader title="Quản lý bài viết" description="Soạn thảo và quản lý bài viết của dự án." actions={<>
+          <button type="button" onClick={() => setIsCreatingPost(true)} className="dex-page-primary"><Plus className="h-4 w-4" /> Tạo bài viết</button>
+        </>} />
 
       {/* ==================================================================== */}
       {/* 2. THANH LỌC ĐA ĐIỀU KIỆN (GỌN TRONG 1 THẺ NGANG) */}
       {/* ==================================================================== */}
-      <div className="bg-white border border-[#E2E8F0] rounded-xl p-3.5 dex-card flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-        {/* Tab trạng thái bên trái: Tất cả, Bản nháp, Sẵn sàng đăng */}
-        <div className="flex items-center gap-1.5 bg-[#F8FAFC] border border-[#E2E8F0] p-1 rounded-lg shrink-0">
-          {[
-            { id: 'all', label: 'Tất cả', count: posts.length },
-            { id: 'draft', label: 'Bản nháp', count: posts.filter((p) => p.status === 'draft').length },
-            { id: 'ready', label: 'Sẵn sàng đăng', count: posts.filter((p) => p.status === 'ready').length },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setFilterStatus(tab.id as any)}
-              className={`px-3 py-1 rounded-md text-xs font-medium transition-all flex items-center gap-1.5 ${
-                filterStatus === tab.id
-                  ? 'bg-white text-[#2563EB] shadow-2xs font-semibold'
-                  : 'text-slate-600 hover:text-[#0F172A]'
-              }`}
-            >
-              <span>{tab.label}</span>
-              <span
-                className={`text-[10px] px-1.5 py-0.2 rounded-full tabular-nums ${
-                  filterStatus === tab.id ? 'bg-blue-50 text-[#2563EB]' : 'bg-slate-200/70 text-slate-500'
-                }`}
-              >
-                {tab.count}
-              </span>
-            </button>
-          ))}
-        </div>
-
-        {/* Bộ lọc bên phải: Search, Loại bài, Nền tảng, Sắp xếp */}
-        <div className="flex flex-wrap items-center gap-2.5 flex-1 justify-start lg:justify-end">
-          {/* Ô tìm kiếm */}
-          <div className="relative min-w-[200px] flex-1 sm:flex-initial">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm bài viết (không dấu)..."
-              className="w-full pl-8 pr-3 py-1.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-xs text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
-            />
-          </div>
-
-          {/* Dropdown Tất cả loại bài */}
-          <select
-            value={selectedType}
-            onChange={(e) => setSelectedType(e.target.value)}
-            className="px-2.5 py-1.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-xs text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
-          >
-            <option value="all">Tất cả loại bài</option>
-            <option value="post">Bài viết</option>
-            <option value="story">Story</option>
-            <option value="reel">Reel</option>
-          </select>
-
-          {/* Dropdown Tất cả nền tảng */}
-          <select
-            value={selectedPlatform}
-            onChange={(e) => setSelectedPlatform(e.target.value)}
-            className="px-2.5 py-1.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-xs text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
-          >
-            <option value="all">Tất cả nền tảng</option>
-            <option value="facebook">Facebook</option>
-            <option value="instagram">Instagram</option>
-            <option value="tiktok">TikTok</option>
-          </select>
-
-          {/* Dropdown Sắp xếp */}
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            className="px-2.5 py-1.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-xs text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
-          >
-            <option value="updated">Mới cập nhật</option>
-            <option value="views">Lượt xem nhiều nhất</option>
-            <option value="title">Tên A-Z</option>
-          </select>
-        </div>
-      </div>
+      <FilterToolbar>
+        <FilterSearch value={searchQuery} onChange={setSearchQuery} placeholder="Tìm bài viết theo tên hoặc mã…" />
+        <FilterSegments label="Trạng thái bài viết" value={filterStatus} onChange={setFilterStatus} options={[
+          { value: 'all', label: `Tất cả (${posts.length})` },
+          { value: 'draft', label: `Bản nháp (${posts.filter(post => post.status === 'draft').length})` },
+          { value: 'ready', label: `Sẵn sàng đăng (${posts.filter(post => post.status === 'ready').length})` },
+        ]} />
+        <GlassDropdown label="Loại bài" value={selectedType} onChange={setSelectedType} options={[
+          { value: 'all', label: 'Tất cả loại bài' }, { value: 'post', label: 'Bài viết' },
+          { value: 'story', label: 'Story' }, { value: 'reel', label: 'Reel' },
+        ]} />
+        <GlassDropdown label="Nền tảng" value={selectedPlatform} onChange={setSelectedPlatform} options={[
+          { value: 'all', label: 'Tất cả nền tảng' }, { value: 'facebook', label: 'Facebook' },
+          { value: 'instagram', label: 'Instagram' }, { value: 'tiktok', label: 'TikTok' },
+        ]} />
+      </FilterToolbar>
 
       {/* ==================================================================== */}
       {/* 3. BẢNG DỮ LIỆU BÀI VIẾT (6 CỘT CHUẨN) */}
       {/* ==================================================================== */}
-      {!hasData || filteredPosts.length === 0 ? (
+      {filteredPosts.length === 0 ? (
         /* Trạng thái trống (Empty State) */
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-12 text-center dex-empty flex flex-col items-center justify-center">
+        <div className="dex-dashboard-glass p-12 text-center dex-empty flex flex-col items-center justify-center">
           <div className="w-14 h-14 rounded-xl bg-slate-50 border border-[#E2E8F0] flex items-center justify-center text-slate-400 mb-3">
             <FileText className="w-6 h-6" />
           </div>
@@ -331,10 +229,10 @@ export const PostsView: React.FC<PostsViewProps> = ({ projectName, showToast }) 
         </div>
       ) : (
         /* Bảng 6 cột */
-        <div className="dex-glass-card rounded-[20px] overflow-hidden shadow-[0_8px_30px_rgba(37,99,235,0.06)]">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
-              <thead>
+        <div className="dex-dashboard-glass overflow-hidden">
+          <div role="region" aria-label="Danh sách bài viết có thể cuộn" tabIndex={0} className="custom-scrollbar max-h-[clamp(15rem,calc(100dvh-20rem),34rem)] overflow-auto focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700">
+            <table className="w-full border-separate border-spacing-0 text-left text-xs">
+              <thead className="sticky top-0 z-10 shadow-[0_1px_0_#e2e8f0]">
                 <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
                   <th className="py-3.5 px-4 w-24 whitespace-nowrap">HÌNH ẢNH</th>
                   <th className="py-3.5 px-4 min-w-[280px] whitespace-nowrap">THÔNG TIN BÀI VIẾT</th>
@@ -344,7 +242,7 @@ export const PostsView: React.FC<PostsViewProps> = ({ projectName, showToast }) 
                   <th className="py-3.5 px-4 w-32 text-right whitespace-nowrap">THAO TÁC</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="[&>tr+tr>td]:border-t [&>tr+tr>td]:border-slate-100">
                 {filteredPosts.map((post) => (
                   <tr key={post.id} className="hover:bg-slate-50/70 transition-colors group">
                     {/* Cột 1: HÌNH ẢNH */}
@@ -353,6 +251,7 @@ export const PostsView: React.FC<PostsViewProps> = ({ projectName, showToast }) 
                         <img
                           src={post.image || 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=200&q=80'}
                           alt={post.title}
+                          loading="lazy"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>

@@ -1,3 +1,4 @@
+import { PageHeader } from '../common/PageHeader';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, Bot, FileText, RefreshCw, Save, Send, UploadCloud } from 'lucide-react';
 import type { ChatbotItem } from '../../types';
@@ -12,7 +13,6 @@ interface ChatbotTrainingViewProps {
   onSave: (details: TrainingDetails) => void;
 }
 
-const secondaryAction = 'inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700';
 const supportedFiles = /\.(pdf|docx|txt|json)$/i;
 const fileSizeFormat = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 });
 
@@ -78,20 +78,13 @@ export function ChatbotTrainingView({ bot, onBack, onSave }: ChatbotTrainingView
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200/80 pb-4">
-        <div className="min-w-0">
-          <p className="mb-1.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-950"><Bot className="h-4 w-4" aria-hidden="true" /> AI Chatbots</p>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Cấu hình &amp; Huấn luyện Chatbot</h1>
-          <p className="mt-1 break-words text-sm text-slate-700">{bot.name}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={onBack} className={secondaryAction}><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Quay lại</button>
-          <button type="button" onClick={() => onSave({ welcomeMessage, knowledgeFiles, knowledgeText, instructions })} className="dex-cta inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"><Save className="h-4 w-4" aria-hidden="true" /> Lưu thay đổi</button>
-        </div>
-      </header>
+      <PageHeader title="Cấu hình và huấn luyện chatbot" description={ `Cập nhật tri thức và lời chào của ${bot.name}.` } actions={<>
+          <button type="button" onClick={onBack} className="dex-page-secondary"><ArrowLeft className="h-4 w-4" /> Quay lại</button>
+          <button type="button" onClick={() => onSave({ welcomeMessage, knowledgeFiles, knowledgeText, instructions })} className="dex-page-primary"><Save className="h-4 w-4" /> Lưu thay đổi</button>
+        </>} />
 
       <div className="grid gap-5 lg:grid-cols-12">
-        <section className="dex-glass-card space-y-5 rounded-[22px] p-5 sm:p-6 lg:col-span-7" aria-labelledby="training-materials">
+        <section className="dex-dashboard-glass space-y-5 p-5 sm:p-6 lg:col-span-7" aria-labelledby="training-materials">
           <div>
             <h2 id="training-materials" className="text-lg font-bold text-slate-900">Tài liệu &amp; lời chào</h2>
             <p className="mt-1 text-sm text-slate-600">Chat thử tra cứu văn bản tri thức. Tài liệu đính kèm hiện được lưu dưới dạng danh sách tên tệp.</p>
@@ -133,7 +126,7 @@ export function ChatbotTrainingView({ bot, onBack, onSave }: ChatbotTrainingView
           </label>
         </section>
 
-        <section className="dex-glass-card flex min-w-0 flex-col overflow-hidden rounded-[22px] lg:col-span-5" aria-labelledby="training-chat">
+        <section className="dex-dashboard-glass flex min-w-0 flex-col overflow-hidden lg:col-span-5" aria-labelledby="training-chat">
           <div className="flex items-center justify-between gap-3 p-4 text-white" style={{ backgroundColor: bot.themeColor }}>
             <div className="flex min-w-0 items-center gap-2.5">
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/20"><Bot className="h-4 w-4" aria-hidden="true" /></span>

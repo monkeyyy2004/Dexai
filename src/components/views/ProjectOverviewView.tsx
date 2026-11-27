@@ -1,3 +1,4 @@
+import { PageHeader } from '../common/PageHeader';
 import React from 'react';
 import {
   Sliders,
@@ -100,52 +101,15 @@ export const ProjectOverviewView: React.FC<ProjectOverviewViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* ==================================================================== */}
-      {/* HEADER TRANG: Breadcrumb + Tiêu đề + 2 Nút góc phải (STAGGER ITEM 1) */}
-      {/* ==================================================================== */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0] stagger-item-1">
-        <div>
-          <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-blue-950">
-            PROJECT
-          </div>
-          <h1 className="text-xl font-bold text-[#0F172A] tracking-tight">
-            Tổng quan dự án
-          </h1>
-        </div>
-
-        {/* Cụm 2 nút góc phải: "Cấu hình dự án" & icon "Xóa" */}
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => onNavigate('project-config')}
-            className="px-3.5 py-2 rounded-lg bg-white border border-[#E2E8F0] hover:bg-slate-50 text-xs font-semibold text-[#0F172A] transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer"
-          >
-            <Sliders className="w-3.5 h-3.5 text-slate-500" />
-            <span>Cấu hình dự án</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (onDeleteProject) {
-                onDeleteProject();
-              } else if (showToast) {
-                showToast(`Đã gửi yêu cầu xóa dự án "${projectName}"`);
-              }
-            }}
-            title="Xóa dự án"
-            className="px-3 py-2 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 transition-colors text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            <span>Xóa</span>
-          </button>
-        </div>
-      </div>
+      <PageHeader title="Tổng quan dự án" description="Theo dõi nội dung và các kênh của dự án." actions={<>
+          <button type="button" onClick={() => onNavigate('project-config')} className="dex-page-primary"><Sliders className="h-4 w-4" /> Cấu hình chung</button>
+          <button type="button" onClick={() => onDeleteProject ? onDeleteProject() : showToast?.(`Đã gửi yêu cầu xóa dự án "${projectName}"`)} className="dex-page-danger"><Trash2 className="h-4 w-4" /> Xóa dự án</button>
+        </>} />
 
       {/* ==================================================================== */}
       {/* HÀNG 1: THẺ HỒ SƠ & CHỈ SỐ NHANH CỦA DỰ ÁN (STAGGER ITEM 2)          */}
       {/* ==================================================================== */}
-      <div className="dex-glass-card rounded-[22px] shadow-[0_8px_30px_rgba(37,99,235,0.06)] p-6 transition-all stagger-item-2 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div className="dex-dashboard-glass p-6 transition-all stagger-item-2 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         {/* NỬA TRÁI: HỒ SƠ DỰ ÁN */}
         <div className="flex items-start gap-4 flex-1 min-w-0">
           {/* Avatar vuông bo góc nền xanh nhạt "VF" */}
@@ -231,7 +195,7 @@ export const ProjectOverviewView: React.FC<ProjectOverviewViewProps> = ({
           {/* Card 1: Quản lý bài viết */}
           <div
             onClick={() => onNavigate('posts')}
-            className="dex-glass-card hover:border-indigo-300/80 rounded-[20px] p-5 shadow-[0_8px_30px_rgba(37,99,235,0.06)] hover:shadow-[0_14px_36px_rgba(99,102,241,0.18)] cursor-pointer transition-all duration-300 hover:-translate-y-1 group flex items-start gap-4"
+            className="dex-dashboard-glass hover:border-indigo-300/80 p-5 hover:shadow-[0_14px_36px_rgba(99,102,241,0.18)] cursor-pointer transition-all duration-300 hover:-translate-y-1 group flex items-start gap-4"
           >
             <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-100 text-[#2563EB] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300 shadow-2xs">
               <FileText className="w-5 h-5" />
@@ -252,7 +216,7 @@ export const ProjectOverviewView: React.FC<ProjectOverviewViewProps> = ({
           {/* Card 2: Quản lý hình ảnh */}
           <div
             onClick={() => onNavigate('media')}
-            className="dex-glass-card hover:border-indigo-300/80 rounded-[20px] p-5 shadow-[0_8px_30px_rgba(37,99,235,0.06)] hover:shadow-[0_14px_36px_rgba(99,102,241,0.18)] cursor-pointer transition-all duration-300 hover:-translate-y-1 group flex items-start gap-4"
+            className="dex-dashboard-glass hover:border-indigo-300/80 p-5 hover:shadow-[0_14px_36px_rgba(99,102,241,0.18)] cursor-pointer transition-all duration-300 hover:-translate-y-1 group flex items-start gap-4"
           >
             <div className="w-11 h-11 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300 shadow-2xs">
               <ImageIcon className="w-5 h-5" />
@@ -273,7 +237,7 @@ export const ProjectOverviewView: React.FC<ProjectOverviewViewProps> = ({
           {/* Card 3: Cấu hình AI */}
           <div
             onClick={() => onNavigate('ai-config')}
-            className="dex-glass-card hover:border-indigo-300/80 rounded-[20px] p-5 shadow-[0_8px_30px_rgba(37,99,235,0.06)] hover:shadow-[0_14px_36px_rgba(99,102,241,0.18)] cursor-pointer transition-all duration-300 hover:-translate-y-1 group flex items-start gap-4"
+            className="dex-dashboard-glass hover:border-indigo-300/80 p-5 hover:shadow-[0_14px_36px_rgba(99,102,241,0.18)] cursor-pointer transition-all duration-300 hover:-translate-y-1 group flex items-start gap-4"
           >
             <div className="w-11 h-11 rounded-2xl bg-cyan-50 border border-cyan-100 text-cyan-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300 shadow-2xs">
               <Sparkles className="w-5 h-5" />
@@ -294,7 +258,7 @@ export const ProjectOverviewView: React.FC<ProjectOverviewViewProps> = ({
           {/* Card 4: Cấu hình dự án */}
           <div
             onClick={() => onNavigate('project-config')}
-            className="dex-glass-card hover:border-indigo-300/80 rounded-[20px] p-5 shadow-[0_8px_30px_rgba(37,99,235,0.06)] hover:shadow-[0_14px_36px_rgba(99,102,241,0.18)] cursor-pointer transition-all duration-300 hover:-translate-y-1 group flex items-start gap-4"
+            className="dex-dashboard-glass hover:border-indigo-300/80 p-5 hover:shadow-[0_14px_36px_rgba(99,102,241,0.18)] cursor-pointer transition-all duration-300 hover:-translate-y-1 group flex items-start gap-4"
           >
             <div className="w-11 h-11 rounded-2xl bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300 shadow-2xs">
               <Sliders className="w-5 h-5" />
@@ -317,7 +281,7 @@ export const ProjectOverviewView: React.FC<ProjectOverviewViewProps> = ({
       {/* ==================================================================== */}
       {/* HÀNG 3: BẢNG "BÀI VIẾT & LỊCH ĐĂNG GẦN ĐÂY CỦA DỰ ÁN" (STAGGER ITEM 4)*/}
       {/* ==================================================================== */}
-      <div className="dex-glass-card rounded-[20px] shadow-[0_8px_30px_rgba(37,99,235,0.06)] overflow-hidden stagger-item-4">
+      <div className="dex-dashboard-glass overflow-hidden stagger-item-4">
         {/* Header bảng kèm nút Tạo bài viết */}
         <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100">
           <div>
