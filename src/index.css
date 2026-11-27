@@ -11,12 +11,23 @@
 
 .dex-workspace {
   --dex-sidebar-width: 0px;
+  --dex-header-height: 3.5rem;
   background-color: var(--dex-workspace-edge);
 }
 
 @screen md {
   .dex-workspace {
     --dex-sidebar-width: 260px;
+    --dex-header-height: var(--dex-desktop-header-height);
+  }
+}
+
+@media (min-height: 25rem) {
+  .usage-history-panel {
+    --history-top: calc(var(--dex-header-height) + 0.75rem);
+    position: sticky;
+    top: var(--history-top);
+    height: calc(100dvh - var(--history-top) - 1.5rem);
   }
 }
 

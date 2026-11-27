@@ -46,7 +46,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   const accountItemClass = 'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700';
 
   return (
-    <header className="dex-workspace-header sticky top-0 z-30 flex h-14 shrink-0 select-none items-center justify-between gap-2 border-b border-white/80 px-3 backdrop-blur-md sm:gap-3 sm:px-6 md:h-[var(--dex-desktop-header-height)] md:px-7">
+    <header className="dex-workspace-header sticky top-0 z-30 flex h-[var(--dex-header-height)] shrink-0 select-none items-center justify-between gap-2 border-b border-white/80 px-3 backdrop-blur-md sm:gap-3 sm:px-6 md:px-7">
       {/* 1. Trái: Breadcrumb điều hướng sắc nét */}
       <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-xs font-medium md:text-[13px]">
         {breadcrumb.map((b, i) => {

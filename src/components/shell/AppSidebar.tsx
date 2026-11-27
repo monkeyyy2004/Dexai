@@ -129,24 +129,15 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   useEffect(() => {
     const handleResize = () => updateIndicator();
     window.addEventListener('resize', handleResize);
-    const nav = navRef.current;
-    if (nav) {
-      nav.addEventListener('scroll', handleResize);
-    }
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      if (nav) {
-        nav.removeEventListener('scroll', handleResize);
-      }
-    };
+    return () => window.removeEventListener('resize', handleResize);
   }, [updateIndicator]);
 
   const renderNavGroup = (title: string, items: NavItem[]) => (
-    <div className="shrink-0 space-y-1">
-      <div className="pl-4 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-cyan-200/60 select-none">
+    <div className="shrink-0 space-y-1 [@media(max-height:760px)]:space-y-0.5">
+      <div className="pl-4 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-cyan-200/60 select-none [@media(max-height:760px)]:py-1">
         {title}
       </div>
-      <div className="space-y-1">
+      <div className="space-y-1 [@media(max-height:760px)]:space-y-0.5">
         {items.map((item) => {
           const Icon = item.icon;
           const active = activeNav === item.id;
@@ -158,7 +149,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                 }}
                 type="button"
                 onClick={() => handleItemClick(item.id)}
-                className={`group relative z-20 w-full py-2.5 px-4 flex items-center justify-between text-[14px] transition-colors duration-200 active:scale-[0.98] ${
+                className={`group relative z-20 w-full py-2.5 px-4 flex items-center justify-between text-[14px] transition-colors duration-200 active:scale-[0.98] [@media(max-height:760px)]:py-1.5 ${
                   active
                     ? 'font-semibold text-[#1D4ED8]'
                     : 'text-white/80 hover:bg-white/10 hover:text-white font-medium rounded-xl mr-2'
@@ -288,7 +279,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
       {/* 3. Phân nhóm Navigation (Active Cutout nối liền sang vùng nội dung, không thanh cuộn) */}
       <nav
         ref={navRef}
-        className="relative z-10 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto py-1.5 pl-3 pr-0 no-scrollbar"
+        className="no-scrollbar relative z-10 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain py-1.5 pl-3"
         aria-label="Menu"
       >
         {/* LỚP NỀN TRẮNG KHOÉT CONG TRƯỢT ĐỘC LẬP (SLIDING PILL CUTOUT) */}
@@ -309,30 +300,38 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
         {renderNavGroup('CÔNG VIỆC', group1Items)}
 
         {/* ĐƯỜNG KẺ PHÂN TÁCH MẢNH GIỮA 2 NHÓM */}
-        <div className="my-1.5 mr-3 shrink-0 border-t border-white/10" />
+        <div className="my-1.5 mr-3 shrink-0 border-t border-white/10 [@media(max-height:760px)]:my-0.5" />
 
         {/* Nhóm 2 - "CẤU HÌNH" */}
         {renderNavGroup('CẤU HÌNH', group2Items)}
       </nav>
 
-      <footer className="shrink-0 border-t border-white/10 px-5 py-4">
+      <footer className="shrink-0 px-3 pb-2.5 pt-1.5">
         <a
           href="https://vitechdigital.vn/"
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
+          aria-labelledby="vitech-cta vitech-name"
+          className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 rounded-xl border border-white/[0.12] bg-white/[0.07] px-2.5 py-2 transition-colors hover:border-orange-200/35 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-200"
         >
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white p-1 shadow-sm">
-            <span className="relative block h-5 w-5 overflow-hidden">
-              <img src="/vitech-logo.png" alt="" width={3730} height={990} className="absolute -left-[11px] top-0 h-5 w-auto max-w-none" />
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white">
+              <span className="relative block h-5 w-5 overflow-hidden">
+                <img src="/vitech-logo.png" alt="" width={3730} height={990} className="absolute -left-[11px] top-0 h-5 w-auto max-w-none" />
+              </span>
             </span>
-          </span>
-          <span className="grid gap-0.5">
-            <span className="text-[10px] leading-tight text-slate-400">Phát triển bởi</span>
-            <span className="flex items-center gap-1 text-xs font-semibold text-white/90 transition-colors group-hover:text-orange-400">
-              VITECH DIGITAL <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-            </span>
-          </span>
+            <div className="min-w-0">
+              <p className="text-[10px] leading-tight text-indigo-200/90">Phát triển bởi</p>
+              <p id="vitech-name" className="mt-0.5 text-xs font-semibold leading-tight text-white">VITECH DIGITAL</p>
+            </div>
+          </div>
+          <div className="inline-flex items-center gap-0.5 whitespace-nowrap text-[10px] font-semibold text-orange-100 group-hover:text-white">
+            <span id="vitech-cta">Tìm hiểu thêm</span>
+            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+          </div>
+          <p className="col-span-2 text-[10px] leading-tight text-indigo-50/90">
+            Giải pháp chuyển đổi số toàn diện cho doanh nghiệp.
+          </p>
         </a>
       </footer>
     </aside>
